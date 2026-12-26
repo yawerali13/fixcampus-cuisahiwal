@@ -1,0 +1,17 @@
+{
+  "name": "fixcampus-cui-sahiwal",
+  "version": "1.0.0",
+  "description": "Campus Complaint and Maintenance Management System — COMSATS University Islamabad, Sahiwal Campus (CSE-494 SPM Final-term Fall-2026)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/app.test.js",
+    "seed": "node -e \"const db = require('./db'); db.initDatabase({ reset: true }); console.log('Database reset & seeded successfully.');\"",
+    "export-sql": "node -e \"const db = require('./db'); db.initDatabase(); const out = db.exportSqlDump(); console.log('SQL dump exported to:', out);\""
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "author": "BSE FA23 Development Team — CUI Sahiwal",
+  "license": "MIT"
+}

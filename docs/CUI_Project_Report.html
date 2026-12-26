@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixCampus — COMSATS University Islamabad Official Project Report</title>
+  <style>
+    /* ============================================================================
+       Official COMSATS University Islamabad Report Template Styling
+       Classic Academic Times New Roman + Crisp Diagrams + Live App Screenshots
+       ============================================================================ */
+    :root {
+      --ink: #111111;
+      --muted: #4b5563;
+      --cui-navy: #0e2240;
+      --cui-accent: #1d4ed8;
+      --border: #222222;
+      --border-light: #cbd5e1;
+      --soft-bg: #f4f6f9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: var(--ink);
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 26px;
+      background: var(--cui-navy);
+      color: #fff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.25);
+    }
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+
+    .doc {
+      width: 210mm;
+      margin: 22px auto 60px;
+      background: #fff;
+      box-shadow: 0 12px 44px rgba(0,0,0,0.16);
+    }
+
+    .page {
+      padding: 22mm 22mm 20mm 25mm;
+      border-bottom: 1px dashed #cbd5e1;
+      position: relative;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Front Matter / Cover */
+    .cover-page {
+      min-height: 295mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 28mm 22mm 24mm 25mm;
+    }
+    .cover-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .cover-header h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+    .cover-project-title {
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--cui-navy);
+      margin: 18px 0 8px;
+      line-height: 1.25;
+    }
+    .cover-sub {
+      font-size: 13pt;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+    .cover-degree {
+      font-size: 15pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 12px 0;
+    }
+    .cover-students {
+      font-size: 12.5pt;
+      font-weight: 700;
+      line-height: 1.85;
+      margin-top: 10px;
+    }
+    .cover-course-box {
+      width: 100%;
+      border: 1.5px solid var(--cui-navy);
+      padding: 10px 14px;
+      font-size: 10.5pt;
+      text-align: left;
+      background: #f8fafc;
+    }
+
+    /* Centered Front Matter Headings */
+    h1.fm-title {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 10px 0 26px;
+    }
+    h1.fm-title-normal {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      margin: 10px 0 24px;
+    }
+
+    /* Signature Lines */
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 72px;
+      gap: 40px;
+    }
+    .sig-block {
+      width: 44%;
+      text-align: center;
+    }
+    .sig-line {
+      border-top: 1.5px dashed #111;
+      margin-bottom: 6px;
+      padding-top: 4px;
+      font-weight: 700;
+    }
+    .sig-center {
+      width: 52%;
+      margin: 56px auto 0;
+      text-align: center;
+    }
+
+    /* Chapter & Section Headings */
+    h1.ch-title {
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--cui-navy);
+      margin: 0 0 12px;
+      border-bottom: 2px solid var(--cui-navy);
+      padding-bottom: 6px;
+    }
+    h2.sec {
+      font-size: 13.5pt;
+      font-weight: 700;
+      margin: 20px 0 8px;
+      color: #0e2240;
+    }
+    h3.subsec {
+      font-size: 12pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 14px 0 6px;
+      color: #1f2937;
+    }
+
+    p {
+      text-align: justify;
+      margin: 0 0 10px;
+    }
+    ul, ol {
+      margin: 6px 0 12px 24px;
+      padding: 0;
+    }
+    li { margin-bottom: 4px; text-align: justify; }
+
+    /* Template Style Tables */
+    .tbl-caption {
+      font-weight: 700;
+      font-size: 11pt;
+      margin: 14px 0 5px;
+      color: #111;
+    }
+    table.t {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 14px;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+    table.t th, table.t td {
+      border: 1px solid #222;
+      padding: 6px 9px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.t th {
+      background: #e9eef5;
+      font-weight: 700;
+      color: #0e2240;
+    }
+    table.t td.center, table.t th.center { text-align: center; }
+
+    /* TOC Styling */
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #94a3b8;
+      padding: 3px 0;
+      font-size: 11.2pt;
+    }
+    .toc-row.major {
+      font-weight: 700;
+      margin-top: 8px;
+      font-size: 11.8pt;
+      color: var(--cui-navy);
+    }
+    .toc-row.indent { padding-left: 20px; }
+    .toc-row.indent2 { padding-left: 38px; font-style: italic; font-size: 10.8pt; }
+
+    /* Figures & Screenshots */
+    figure.fig {
+      margin: 16px 0 18px;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    figure.fig img {
+      max-width: 100%;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.fig svg {
+      max-width: 100%;
+      border: 1px solid #cbd5e1;
+      background: #fafbfd;
+      padding: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.fig figcaption {
+      font-weight: 700;
+      font-size: 10.8pt;
+      margin-top: 7px;
+      color: #111;
+    }
+    .fig-desc {
+      font-size: 10.5pt;
+      color: #374151;
+      text-align: justify;
+      margin-top: 5px;
+    }
+
+    /* Pseudocode Block */
+    .algo-box {
+      border: 1px solid #334155;
+      border-left: 4px solid var(--cui-navy);
+      background: #f8fafc;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 9.5pt;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .code-inline {
+      font-family: Consolas, monospace;
+      font-size: 9.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .doc { width: 100%; margin: 0; box-shadow: none; }
+      .page { border-bottom: none; padding: 18mm 20mm 16mm 22mm; }
+      .cover-page { min-height: 292mm; padding: 24mm 20mm 20mm 22mm; }
+      table.t, figure.fig, .algo-box { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div><strong>FixCampus</strong> — Official COMSATS University Islamabad Project Report (18-Page Template Followed)</div>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="doc">
+
+    <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+    <section class="page cover-page">
+      <div class="cover-header">
+        <!-- Crisp Institutional Emblem SVG -->
+        <svg viewBox="0 0 80 80" width="68" height="68" aria-label="COMSATS University Emblem">
+          <circle cx="40" cy="40" r="37" fill="#2e1a6b" stroke="#0e2240" stroke-width="2"/>
+          <circle cx="40" cy="40" r="24" fill="#0066a1" stroke="#ffffff" stroke-width="2"/>
+          <ellipse cx="40" cy="40" rx="11" ry="22" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="18" y1="40" x2="62" y2="40" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="40" y="13" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="700" font-family="Arial">COMSATS</text>
+          <text x="40" y="72" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="700" font-family="Arial">ISLAMABAD</text>
+        </svg>
+        <h1>COMSATS University Islamabad, Pakistan</h1>
+      </div>
+
+      <div>
+        <div class="cover-project-title">FixCampus: Campus Complaint and<br/>Maintenance Management System</div>
+        <p style="text-align:center;color:#475569;font-size:11.5pt;margin-top:8px;">
+          <em>(An Offline-First Facility Operations &amp; Ticketing Web Application)</em>
+        </p>
+
+        <div style="margin-top:42px;">
+          <div class="cover-sub">A project presented to</div>
+          <div class="cover-sub">COMSATS University Islamabad, Sahiwal Campus</div>
+        </div>
+
+        <div style="margin-top:34px;">
+          <div class="cover-sub">In partial fulfillment</div>
+          <div class="cover-sub">of the requirement for the degree of</div>
+        </div>
+
+        <div class="cover-degree" style="margin-top:26px;">
+          Bachelor of Science in Software Engineering (2023–2027)
+        </div>
+
+        <div style="margin-top:28px;font-weight:700;font-size:13pt;">By</div>
+        <div class="cover-students">
+          Student Name 1 &nbsp;&nbsp;&nbsp; CUI/FA23-BSE-XXX/SWL<br/>
+          Student Name 2 &nbsp;&nbsp;&nbsp; CUI/FA23-BSE-XXX/SWL
+        </div>
+      </div>
+
+      <div class="cover-course-box">
+        <strong>Course:</strong> Software Project Management (CSE-494) &nbsp;|&nbsp;
+        <strong>Instructor:</strong> Mr. Bilal Shabbir Qaisar &nbsp;|&nbsp;
+        <strong>Semester:</strong> 7th (Batch FA23, Sec A &amp; B)<br/>
+        <strong>Assessment:</strong> Final-term Examinations Fall-2026 (CLO-5) &nbsp;|&nbsp;
+        <strong>Maximum Marks:</strong> 50 &nbsp;|&nbsp;
+        <strong>Submission Date:</strong> December 2026
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: DECLARATION ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title">Declaration</h1>
+      <p style="margin-top:36px;">
+        We hereby declare that this software, neither whole nor as a part, has been copied out from any source.
+        It is further declared that we have developed this software and accompanied report entirely on the basis
+        of our personal efforts. If any part of this project is proved to be copied out from any source or found
+        to be reproduction of some other work, we will stand by the consequences. No portion of the work
+        presented has been submitted in support of any application for any other degree or qualification of
+        this or any other university or institute of learning.
+      </p>
+
+      <div class="sig-row" style="margin-top:120px;">
+        <div class="sig-block">
+          <p style="text-align:center;font-weight:700;margin-bottom:46px;">Student Name 1<br/><span style="font-weight:400;font-size:11pt;">CUI/FA23-BSE-XXX/SWL</span></p>
+          <div class="sig-line">Signature</div>
+        </div>
+        <div class="sig-block">
+          <p style="text-align:center;font-weight:700;margin-bottom:46px;">Student Name 2<br/><span style="font-weight:400;font-size:11pt;">CUI/FA23-BSE-XXX/SWL</span></p>
+          <div class="sig-line">Signature</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CERTIFICATE OF APPROVAL ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title">Certificate of Approval</h1>
+      <p style="margin-top:34px;">
+        It is to certify that the project of BS Software Engineering (Course: <strong>Software Project Management, CSE-494</strong>)
+        titled <strong>“FixCampus: Campus Complaint and Maintenance Management System”</strong> was developed by
+        <strong>STUDENT 1 NAME (CUI/FA23-BSE-XXX/SWL)</strong> and <strong>STUDENT 2 NAME (CUI/FA23-BSE-XXX/SWL)</strong>
+        under the supervision of <strong>“Mr. Bilal Shabbir Qaisar”</strong> and that in his opinion; it is fully
+        adequate, in scope, limitation compliance, and quality for the evaluation of Final-term Examinations Fall-2026
+        in partial fulfillment of the requirements for the degree of Bachelor of Science in Software Engineering.
+      </p>
+
+      <div class="sig-center" style="margin-top:95px;">
+        <div class="sig-line">Course Instructor / Supervisor<br/><span style="font-weight:400;">Mr. Bilal Shabbir Qaisar</span></div>
+      </div>
+
+      <div class="sig-center" style="margin-top:78px;">
+        <div class="sig-line">External Examiner</div>
+      </div>
+
+      <div class="sig-center" style="margin-top:78px;">
+        <div class="sig-line">Head of Department<br/><span style="font-weight:400;">(Department of Computer Sciences)</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: EXECUTIVE SUMMARY ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title-normal">Executive Summary</h1>
+      <p style="margin-top:26px;">
+        In university campuses, daily academic operations depend heavily on properly functioning classrooms,
+        computer laboratories, furniture, electrical systems, and internet connectivity. When campus maintenance
+        issues are reported verbally, through paper registers, or via informal messaging groups, administrators
+        face recurring problems such as misplaced complaints, duplicate tickets, lack of accountability, no
+        historical proof for audits, and zero visibility for students awaiting repairs.
+      </p>
+      <p>
+        To solve these operational challenges within a strict 3-day project execution deadline,
+        <strong>FixCampus (Campus Complaint and Maintenance Management System)</strong> was designed, developed,
+        tested, and documented. It is a lightweight, fully self-contained, offline-first web application that
+        eliminates the need for external servers, paid APIs, cloud services, or third-party AI tools—strictly
+        adhering to all twelve mandatory project limitations of the CSE-494 Final-term Examination.
+      </p>
+      <p>
+        <strong>FixCampus</strong> integrates exactly three primary functional modules—(1) Student Complaint
+        Submission and Tracking, (2) Administrator Maintenance Operations Queue, and (3) Reporting and Analytics
+        Summary—supporting two user roles (<strong>Student</strong> and <strong>Administrator</strong>) backed
+        by a single embedded <strong>SQLite 3</strong> database with strictly five normalized tables
+        (<span class="code-inline">users</span>, <span class="code-inline">categories</span>,
+        <span class="code-inline">locations</span>, <span class="code-inline">complaints</span>, and
+        <span class="code-inline">complaint_logs</span>). Two additional approved features strengthen
+        operational reliability: local photo evidence uploads and an immutable status audit trail with one-click
+        CSV and print-ready summary report exports.
+      </p>
+      <p>
+        Built using Node.js v24's built-in <span class="code-inline">node:http</span>,
+        <span class="code-inline">node:crypto</span> (<span class="code-inline">scrypt</span> password hashing),
+        <span class="code-inline">node:sqlite</span>, and <span class="code-inline">node:test</span> modules
+        alongside a custom offline HTML/CSS/JS Single-Page Application with pure inline SVG data visualizations,
+        FixCampus achieved a <strong>10/10 pass rate</strong> across automated positive, compliance, security,
+        and negative test cases.
+      </p>
+    </section>
+
+    <!-- ==================== PAGE 5: ACKNOWLEDGEMENT ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title-normal">Acknowledgement</h1>
+      <p style="margin-top:34px;">
+        All praise is to Almighty Allah who bestowed upon us a minute portion of His boundless knowledge by
+        virtue of which we were able to accomplish this challenging project within a strict deadline.
+      </p>
+      <p>
+        We are greatly indebted to our course instructor and project supervisor,
+        <strong>“Mr. Bilal Shabbir Qaisar”</strong>, Department of Computer Sciences, COMSATS University
+        Islamabad, Sahiwal Campus. Without his clear project guidelines, emphasis on practical Software Project
+        Management discipline, advice, and valuable feedback, the completion of this project and report would not
+        have been possible.
+      </p>
+      <p>
+        We are also sincerely thankful to our parents, family members, and peers who have been a constant source
+        of encouragement and taught us the enduring values of honesty, teamwork, and hard work.
+      </p>
+
+      <div class="sig-row" style="margin-top:110px;">
+        <div class="sig-block">
+          <div class="sig-line">Student Name 1</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-line">Student Name 2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: ABBREVIATIONS ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title-normal">Abbreviations</h1>
+      <table class="t" style="margin-top:20px;">
+        <thead>
+          <tr><th style="width:22%;">Abbreviation</th><th>Full Form</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>API</strong></td><td>Application Programming Interface</td></tr>
+          <tr><td><strong>CDP</strong></td><td>Chrome DevTools Protocol</td></tr>
+          <tr><td><strong>CRUD</strong></td><td>Create, Read, Update, and Delete</td></tr>
+          <tr><td><strong>CSV</strong></td><td>Comma-Separated Values</td></tr>
+          <tr><td><strong>CUI</strong></td><td>COMSATS University Islamabad</td></tr>
+          <tr><td><strong>DB</strong></td><td>Database</td></tr>
+          <tr><td><strong>ERD</strong></td><td>Entity-Relationship Diagram</td></tr>
+          <tr><td><strong>EVM</strong></td><td>Earned Value Management</td></tr>
+          <tr><td><strong>FR / NFR</strong></td><td>Functional Requirement / Non-Functional Requirement</td></tr>
+          <tr><td><strong>HTTP</strong></td><td>Hypertext Transfer Protocol</td></tr>
+          <tr><td><strong>JSON</strong></td><td>JavaScript Object Notation</td></tr>
+          <tr><td><strong>LAN</strong></td><td>Local Area Network</td></tr>
+          <tr><td><strong>PC</strong></td><td>Personal Computer</td></tr>
+          <tr><td><strong>RBAC</strong></td><td>Role-Based Access Control</td></tr>
+          <tr><td><strong>REST</strong></td><td>Representational State Transfer</td></tr>
+          <tr><td><strong>SDD</strong></td><td>Software Design Description</td></tr>
+          <tr><td><strong>SDLC</strong></td><td>Software Development Life Cycle</td></tr>
+          <tr><td><strong>SLA</strong></td><td>Service Level Agreement</td></tr>
+          <tr><td><strong>SPA</strong></td><td>Single-Page Application</td></tr>
+          <tr><td><strong>SPM</strong></td><td>Software Project Management</td></tr>
+          <tr><td><strong>SQL</strong></td><td>Structured Query Language</td></tr>
+          <tr><td><strong>SRS</strong></td><td>Software Requirements Specification</td></tr>
+          <tr><td><strong>SVG</strong></td><td>Scalable Vector Graphics</td></tr>
+          <tr><td><strong>UI / UX</strong></td><td>User Interface / User Experience</td></tr>
+          <tr><td><strong>UML</strong></td><td>Unified Modeling Language</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 7: TABLE OF CONTENTS ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title-normal">Table of Contents</h1>
+      <div class="toc-row major"><span>1 &nbsp; Introduction</span><span>1</span></div>
+      <div class="toc-row indent"><span>1.1 Brief</span><span>1</span></div>
+      <div class="toc-row indent"><span>1.2 Relevance to Course Modules</span><span>1</span></div>
+      <div class="toc-row indent"><span>1.3 Project Background</span><span>1</span></div>
+      <div class="toc-row indent"><span>1.4 Literature Review</span><span>2</span></div>
+      <div class="toc-row indent"><span>1.5 Analysis from Literature Review (in the context of your project)</span><span>2</span></div>
+      <div class="toc-row indent"><span>1.6 Methodology and Software Lifecycle for This Project</span><span>2</span></div>
+      <div class="toc-row indent2"><span>1.6.1 Rationale behind Selected Methodology</span><span>3</span></div>
+
+      <div class="toc-row major"><span>2 &nbsp; Problem Definition</span><span>4</span></div>
+      <div class="toc-row indent"><span>2.1 Problem Statement</span><span>4</span></div>
+      <div class="toc-row indent"><span>2.2 Deliverables and Development Requirements</span><span>4</span></div>
+      <div class="toc-row indent"><span>2.3 Current System (Manual Campus Process)</span><span>5</span></div>
+
+      <div class="toc-row major"><span>3 &nbsp; Requirement Analysis</span><span>6</span></div>
+      <div class="toc-row indent"><span>3.1 Use Cases Diagram(s)</span><span>6</span></div>
+      <div class="toc-row indent"><span>3.2 Detailed Use Case Specifications</span><span>7</span></div>
+      <div class="toc-row indent"><span>3.3 Functional Requirements</span><span>8</span></div>
+      <div class="toc-row indent"><span>3.4 Non-Functional Requirements</span><span>8</span></div>
+
+      <div class="toc-row major"><span>4 &nbsp; Design and Architecture</span><span>9</span></div>
+      <div class="toc-row indent"><span>4.1 System Architecture</span><span>9</span></div>
+      <div class="toc-row indent"><span>4.2 Data Representation [Diagram + Description]</span><span>10</span></div>
+      <div class="toc-row indent"><span>4.3 Process Flow / Representation</span><span>11</span></div>
+      <div class="toc-row indent"><span>4.4 Design Models [along with descriptions]</span><span>11</span></div>
+
+      <div class="toc-row major"><span>5 &nbsp; Implementation</span><span>12</span></div>
+      <div class="toc-row indent"><span>5.1 Algorithm</span><span>12</span></div>
+      <div class="toc-row indent"><span>5.2 External APIs</span><span>13</span></div>
+      <div class="toc-row indent"><span>5.3 User Interface (Live Application Screenshots)</span><span>14</span></div>
+
+      <div class="toc-row major"><span>6 &nbsp; Testing and Evaluation</span><span>17</span></div>
+      <div class="toc-row indent"><span>6.1 Manual Testing (System, Unit, Functional, Integration)</span><span>17</span></div>
+      <div class="toc-row indent"><span>6.2 Automated Testing (Tools Used &amp; Results)</span><span>19</span></div>
+
+      <div class="toc-row major"><span>7 &nbsp; Conclusion and Future Work</span><span>20</span></div>
+      <div class="toc-row indent"><span>7.1 Conclusion</span><span>20</span></div>
+      <div class="toc-row indent"><span>7.2 Future Work</span><span>20</span></div>
+
+      <div class="toc-row major"><span>8 &nbsp; References</span><span>21</span></div>
+    </section>
+
+    <!-- ==================== PAGE 8: LIST OF FIGURES ==================== -->
+    <section class="page page-break">
+      <h1 class="fm-title-normal">List of Figures</h1>
+      <div class="toc-row"><span>Figure 2.1: Manual vs. Digital Complaint Tracking Workflow</span><span>5</span></div>
+      <div class="toc-row"><span>Figure 3.1: FixCampus UML Use Case Diagram (Student &amp; Administrator)</span><span>6</span></div>
+      <div class="toc-row"><span>Figure 4.1: FixCampus Three-Tier Offline System Architecture</span><span>9</span></div>
+      <div class="toc-row"><span>Figure 4.2: Entity-Relationship Diagram (Strictly 5 SQLite Tables)</span><span>10</span></div>
+      <div class="toc-row"><span>Figure 4.3: End-to-End Complaint Lifecycle Process Flowchart</span><span>11</span></div>
+      <div class="toc-row"><span>Figure 4.4: Complaint Status Transition State Machine Diagram</span><span>11</span></div>
+      <div class="toc-row"><span>Figure 5.1: FixCampus Split-Screen Sign-In &amp; Registration Interface</span><span>14</span></div>
+      <div class="toc-row"><span>Figure 5.2: Student Complaint Portal &amp; Visual Category Cards</span><span>14</span></div>
+      <div class="toc-row"><span>Figure 5.3: Student Complaint Submission Form with Photo Evidence Upload</span><span>15</span></div>
+      <div class="toc-row"><span>Figure 5.4: Administrator Operations Queue &amp; Critical Alerts Dashboard</span><span>15</span></div>
+      <div class="toc-row"><span>Figure 5.5: Slide-Over Ticket Management &amp; Audit Trail Timeline Drawer</span><span>16</span></div>
+      <div class="toc-row"><span>Figure 5.6: Summary &amp; Analytics Report with Pure-SVG Visualizations</span><span>16</span></div>
+
+      <h1 class="fm-title-normal" style="margin-top:46px;">List of Tables</h1>
+      <div class="toc-row"><span>Table 1.1: Comparison of Literature / Existing Solutions vs. FixCampus</span><span>2</span></div>
+      <div class="toc-row"><span>Table 2.1: Mandatory Project Limitations &amp; Compliance Verification</span><span>4</span></div>
+      <div class="toc-row"><span>Table 3.1: Detailed Use Case Specifications (UC-01 to UC-04)</span><span>7</span></div>
+      <div class="toc-row"><span>Table 3.2: Functional Requirements Specification</span><span>8</span></div>
+      <div class="toc-row"><span>Table 3.3: Non-Functional Requirements Specification</span><span>8</span></div>
+      <div class="toc-row"><span>Table 4.1: Five-Table SQLite Relational Data Dictionary</span><span>10</span></div>
+      <div class="toc-row"><span>Table 5.1 (Template Table 8): Details of APIs Used in the Project</span><span>13</span></div>
+      <div class="toc-row"><span>Table 6.1–6.5: Manual Unit, Functional &amp; Integration Test Tables</span><span>17–18</span></div>
+      <div class="toc-row"><span>Table 6.6: Automated Testing Tools &amp; Live Execution Results</span><span>19</span></div>
+    </section>
+
+    <!-- ==================== CHAPTER 1: INTRODUCTION ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">1 &nbsp; Introduction</h1>
+      <p>This chapter provides a complete overview of the <strong>FixCampus</strong> project, including its objectives, relevance to core Bachelor of Science software engineering modules, conceptual background, review of comparable complaint-management systems, and the rationale behind selecting the Scrumban hybrid software development methodology.</p>
+
+      <h2 class="sec">1.1 &nbsp; Brief</h2>
+      <p><strong>FixCampus</strong> is a web-based Campus Complaint and Maintenance Management System developed for COMSATS University Islamabad, Sahiwal Campus. Through this application, students submit facility-related complaints covering classrooms, laboratories, furniture, electricity, and internet connectivity, while the administrator reviews, filters, prioritizes, updates ticket statuses, logs audit notes, and generates summary analytics reports. Built entirely with zero-dependency Node.js v24 modules and an embedded SQLite 3 database, the solution works 100% offline. Subsequent chapters cover problem definition (Chapter 2), SRS requirements analysis (Chapter 3), SDD architecture and design models (Chapter 4), algorithms and live UI screenshots (Chapter 5), manual and automated testing evidence (Chapter 6), and conclusions with future roadmap (Chapter 7).</p>
+
+      <h2 class="sec">1.2 &nbsp; Relevance to Course Modules</h2>
+      <ul>
+        <li><strong>Software Project Management (CSE-494):</strong> Applies scope control, 3-day scheduling, risk analysis, RACI, EVM costing, and Scrumban tracking.</li>
+        <li><strong>Database Systems:</strong> Implements a 3NF relational SQLite schema across strictly 5 normalized tables with foreign keys, CHECK constraints, and indexes.</li>
+        <li><strong>Software Requirements &amp; Design Engineering:</strong> Produces structured SRS use cases, functional/non-functional specifications, ERD, and state models.</li>
+        <li><strong>Web Engineering &amp; HCI:</strong> Delivers an accessible, responsive, offline-first Single-Page Application with pure inline SVG charts.</li>
+        <li><strong>Information Security &amp; Software Quality:</strong> Implements <span class="code-inline">scrypt</span> salted password hashing, HttpOnly session cookies, parameterized SQL, RBAC, and automated negative testing.</li>
+      </ul>
+
+      <h2 class="sec">1.3 &nbsp; Project Background</h2>
+      <p>Facility management systems (also known as Computerized Maintenance Management Systems, or CMMS) track physical asset faults from initial reporting through technician assignment, repair verification, and performance reporting. In a university environment, classrooms, laboratories, and libraries serve high daily footfall. Without a centralized digital ticket desk, faults accumulate unnoticed, delaying lectures and practical labs. FixCampus digitizes this entire feedback loop with an audit trail that turns raw complaints into measurable maintenance KPIs.</p>
+
+      <h2 class="sec">1.4 &nbsp; Literature Review</h2>
+      <p>Modern enterprise service desks such as <em>Jira Service Management</em>, <em>Freshservice</em>, and <em>osTicket</em> offer advanced ticketing, SLA timers, asset inventories, and cloud notifications. However, commercial SaaS platforms carry recurring subscription fees, require continuous internet access, and introduce complex configuration overhead unsuitable for small campus operations or strict offline academic constraints. Conversely, informal alternatives such as paper logbooks or Google Forms lack role-based workflow enforcement, status audit trails, and real-time analytics dashboards.</p>
+
+      <h2 class="sec">1.5 &nbsp; Analysis from Literature Review (in the context of your project)</h2>
+      <div class="tbl-caption">Table 1.1: Comparison of Existing Solutions vs. FixCampus</div>
+      <table class="t">
+        <thead>
+          <tr><th>Feature / Criterion</th><th>Paper Register / WhatsApp</th><th>Cloud SaaS (Jira / Freshservice)</th><th>FixCampus (Proposed)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Zero Cost &amp; Zero Subscription</td><td>Yes</td><td>No (Per-agent fees)</td><td><strong>Yes (100% Free)</strong></td></tr>
+          <tr><td>100% Offline LAN Operation</td><td>Yes</td><td>No (Cloud required)</td><td><strong>Yes (Local SQLite)</strong></td></tr>
+          <tr><td>Role-Based Access &amp; Audit Trail</td><td>No</td><td>Yes</td><td><strong>Yes (2 Roles + Log Table)</strong></td></tr>
+          <tr><td>Automated Summary &amp; SVG Charts</td><td>No</td><td>Yes</td><td><strong>Yes (Instant + CSV/Print)</strong></td></tr>
+          <tr><td>Compliance with 5-Table / No-API Rule</td><td>N/A</td><td>No</td><td><strong>Yes (Strictly Compliant)</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">1.6 &nbsp; Methodology and Software Lifecycle for This Project</h2>
+      <p>The project adopts a <strong>Hybrid Scrumban SDLC</strong>—combining disciplined Waterfall upfront governance (requirements freeze, 5-table schema approval, and exam limitation checks) with agile <strong>Scrumban</strong> execution (daily standups, visual Kanban flow across Backlog/To Do/In Progress/Done, and a WIP limit of 2 tasks per developer) inside a fixed 3-day schedule.</p>
+
+      <h3 class="subsec">1.6.1 &nbsp; Rationale behind Selected Methodology</h3>
+      <p><em>Why Hybrid Scrumban fits a 3-day fixed-deadline project:</em> Pure Waterfall is too rigid to surface UI and API integration issues early within 72 hours, whereas pure Scrum requires multi-week sprints. Hybrid Scrumban enforces strict compliance guardrails from Hour 1 while allowing rapid parallel development of backend APIs, offline frontend views, and automated test suites.</p>
+    </section>
+
+    <!-- ==================== CHAPTER 2: PROBLEM DEFINITION ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">2 &nbsp; Problem Definition</h1>
+      <p>This chapter defines the exact operational problem addressed by FixCampus, enumerates deliverables and hardware/software requirements, verifies compliance with all 12 mandatory limitations, and contrasts the existing manual process with the automated workflow.</p>
+
+      <h2 class="sec">2.1 &nbsp; Problem Statement</h2>
+      <p>At COMSATS University Islamabad, Sahiwal Campus, students frequently encounter malfunctioning facility items—including flickering projectors, non-booting lab PCs, damaged furniture, dead power sockets, and unstable Wi-Fi connections. Existing reporting relies on verbal notices, paper registers, or scattered messages, causing lost complaints, zero student visibility into repair status, delayed response to critical safety hazards, and no consolidated reporting mechanism for the Estate &amp; Facilities Directorate. A structured, offline-capable web system is required to capture, track, prioritize, resolve, and summarize campus maintenance complaints reliably within a strict 3-day development constraint.</p>
+
+      <h2 class="sec">2.2 &nbsp; Deliverables and Development Requirements</h2>
+      <ul>
+        <li><strong>Hardware Requirements:</strong> Any standard PC/laptop with ≥ 4 GB RAM, 500 MB free disk space, and modern web browser (Chrome/Edge/Firefox).</li>
+        <li><strong>Software Requirements:</strong> Windows/macOS/Linux OS, Node.js v22.5+ (tested on v24.22.1), zero external npm packages, SQLite 3 (built-in).</li>
+        <li><strong>Project Deliverables:</strong> Working application source code, live <span class="code-inline">campus_fix.db</span> SQLite database, SQL export dump, 10-case automated test suite, and complete PDF report.</li>
+      </ul>
+
+      <div class="tbl-caption">Table 2.1: Mandatory Project Limitations &amp; Compliance Verification</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:6%;" class="center">#</th><th style="width:36%;">Exam Limitation</th><th>FixCampus Implementation Proof</th><th style="width:12%;" class="center">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">1</td><td>Complete within exactly 3 days</td><td>72-hour baseline plan executed across Day 1–3</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">2</td><td>Maximum 3 main functional modules</td><td>Student Portal, Admin Queue, Reporting &amp; Analytics</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">3</td><td>Only 1 type of database</td><td>SQLite 3 exclusively (<span class="code-inline">node:sqlite</span>)</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">4</td><td>Maximum 2 user roles</td><td><span class="code-inline">student</span> &amp; <span class="code-inline">admin</span> only</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">5</td><td>Maximum 5 database tables</td><td>Exactly 5 tables (verified by automated TC-01)</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">6</td><td>No AI / ML / ChatGPT / automation</td><td>Pure deterministic SQL &amp; JavaScript logic</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">7</td><td>No payment, external APIs, or cloud</td><td>100% localhost offline; zero CDNs</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">8</td><td>At least 3 working functionalities</td><td>Auth, CRUD, filtering, status workflow, audit, charts, CSV</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">9</td><td>Student develops &amp; demos own work</td><td>Clean commented code + <span class="code-inline">start.bat</span> launcher</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">10</td><td>Maximum 2 additional features</td><td>(1) Photo Evidence Upload, (2) Audit Trail + CSV/Print</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">11</td><td>Maintain progress &amp; dev evidence</td><td>Test logs, live screenshots, SQL dump &amp; documentation</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td class="center">12</td><td>Min 3 test cases incl. 1 negative</td><td>10 automated tests including 5 negative/security tests</td><td class="center"><span class="badge-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">2.3 &nbsp; Current System (Manual Campus Process)</h2>
+      <p>Currently, a student who discovers a faulty projector or broken chair informs a class representative or walks to the department/estate clerk to write an entry in a physical register. There is no automated ticket ID, no photo proof, no priority triage, and no feedback notification when the repair finishes. Monthly summaries must be tallied manually by flipping through register pages.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 760 150" width="100%" aria-label="Manual vs Digital Workflow">
+          <rect x="14" y="14" width="732" height="52" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="26" y="34" font-size="10.5" font-weight="700" fill="#991b1b" font-family="Arial">CURRENT MANUAL:</text>
+          <rect x="150" y="24" width="115" height="32" rx="4" fill="#fff" stroke="#ef4444"/><text x="207" y="44" text-anchor="middle" font-size="10" font-family="Arial">Verbal / Register</text>
+          <text x="278" y="44" font-size="14" fill="#991b1b">→</text>
+          <rect x="292" y="24" width="125" height="32" rx="4" fill="#fff" stroke="#ef4444"/><text x="354" y="44" text-anchor="middle" font-size="10" font-family="Arial">No Ticket ID / Proof</text>
+          <text x="430" y="44" font-size="14" fill="#991b1b">→</text>
+          <rect x="444" y="24" width="130" height="32" rx="4" fill="#fff" stroke="#ef4444"/><text x="509" y="44" text-anchor="middle" font-size="10" font-family="Arial">Delayed / Lost</text>
+          <text x="587" y="44" font-size="14" fill="#991b1b">→</text>
+          <rect x="601" y="24" width="130" height="32" rx="4" fill="#fff" stroke="#ef4444"/><text x="666" y="44" text-anchor="middle" font-size="10" font-family="Arial">Manual Tallying</text>
+
+          <rect x="14" y="82" width="732" height="52" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="26" y="102" font-size="10.5" font-weight="700" fill="#065f46" font-family="Arial">FIXCAMPUS (NEW):</text>
+          <rect x="150" y="92" width="115" height="32" rx="4" fill="#fff" stroke="#059669"/><text x="207" y="112" text-anchor="middle" font-size="10" font-family="Arial">Portal + Photo</text>
+          <text x="278" y="112" font-size="14" fill="#065f46">→</text>
+          <rect x="292" y="92" width="125" height="32" rx="4" fill="#fff" stroke="#059669"/><text x="354" y="112" text-anchor="middle" font-size="10" font-family="Arial">Auto CUI-YYYY-XXXX</text>
+          <text x="430" y="112" font-size="14" fill="#065f46">→</text>
+          <rect x="444" y="92" width="130" height="32" rx="4" fill="#fff" stroke="#059669"/><text x="509" y="112" text-anchor="middle" font-size="10" font-family="Arial">Triage + Audit Log</text>
+          <text x="587" y="112" font-size="14" fill="#065f46">→</text>
+          <rect x="601" y="92" width="130" height="32" rx="4" fill="#fff" stroke="#059669"/><text x="666" y="112" text-anchor="middle" font-size="10" font-family="Arial">Live SVG + CSV</text>
+        </svg>
+        <figcaption>Figure 2.1: Manual vs. Digital Complaint Tracking Workflow</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== CHAPTER 3: REQUIREMENT ANALYSIS ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">3 &nbsp; Requirement Analysis</h1>
+      <p>This chapter presents the Software Requirements Specification (SRS) for FixCampus, including the UML Use Case Diagram, detailed use case specifications, functional requirements, and non-functional requirements.</p>
+
+      <h2 class="sec">3.1 &nbsp; Use Cases Diagram(s)</h2>
+      <figure class="fig">
+        <svg viewBox="0 0 760 320" width="100%" aria-label="UML Use Case Diagram">
+          <rect x="175" y="14" width="410" height="292" rx="8" fill="#ffffff" stroke="#0e2240" stroke-width="2"/>
+          <text x="380" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e2240" font-family="Arial">FixCampus System Boundary</text>
+
+          <!-- Student Actor -->
+          <circle cx="78" cy="128" r="14" fill="none" stroke="#0e2240" stroke-width="2"/>
+          <line x1="78" y1="142" x2="78" y2="188" stroke="#0e2240" stroke-width="2"/>
+          <line x1="54" y1="158" x2="102" y2="158" stroke="#0e2240" stroke-width="2"/>
+          <line x1="78" y1="188" x2="58" y2="216" stroke="#0e2240" stroke-width="2"/>
+          <line x1="78" y1="188" x2="98" y2="216" stroke="#0e2240" stroke-width="2"/>
+          <text x="78" y="236" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Arial">Student</text>
+
+          <!-- Admin Actor -->
+          <circle cx="682" cy="128" r="14" fill="none" stroke="#0e2240" stroke-width="2"/>
+          <line x1="682" y1="142" x2="682" y2="188" stroke="#0e2240" stroke-width="2"/>
+          <line x1="658" y1="158" x2="706" y2="158" stroke="#0e2240" stroke-width="2"/>
+          <line x1="682" y1="188" x2="662" y2="216" stroke="#0e2240" stroke-width="2"/>
+          <line x1="682" y1="188" x2="702" y2="216" stroke="#0e2240" stroke-width="2"/>
+          <text x="682" y="236" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Arial">Administrator</text>
+
+          <!-- Use Cases -->
+          <ellipse cx="380" cy="68" rx="135" ry="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="380" y="72" text-anchor="middle" font-size="10.5" font-family="Arial">UC-01: Register / Sign In</text>
+
+          <ellipse cx="315" cy="118" rx="120" ry="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="315" y="122" text-anchor="middle" font-size="10.5" font-family="Arial">UC-02: Submit Complaint</text>
+
+          <ellipse cx="315" cy="166" rx="120" ry="20" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+          <text x="315" y="170" text-anchor="middle" font-size="10" font-family="Arial">«extend» Attach Photo Evidence</text>
+
+          <ellipse cx="380" cy="214" rx="135" ry="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="380" y="218" text-anchor="middle" font-size="10.5" font-family="Arial">UC-03: View Status &amp; Audit Trail</text>
+
+          <ellipse cx="445" cy="262" rx="122" ry="20" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="445" y="266" text-anchor="middle" font-size="10.5" font-family="Arial">UC-04: Update Status &amp; Assign</text>
+
+          <ellipse cx="445" cy="118" rx="1" ry="1" fill="none"/>
+          <ellipse cx="470" cy="166" rx="105" ry="20" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="470" y="170" text-anchor="middle" font-size="10" font-family="Arial">UC-05: Summary &amp; CSV</text>
+
+          <!-- Links -->
+          <line x1="94" y1="138" x2="255" y2="72" stroke="#334155"/>
+          <line x1="94" y1="150" x2="195" y2="120" stroke="#334155"/>
+          <line x1="94" y1="170" x2="245" y2="212" stroke="#334155"/>
+          <line x1="315" y1="138" x2="315" y2="146" stroke="#059669" stroke-dasharray="4 3"/>
+
+          <line x1="665" y1="138" x2="505" y2="72" stroke="#334155"/>
+          <line x1="665" y1="158" x2="575" y2="166" stroke="#334155"/>
+          <line x1="665" y1="172" x2="515" y2="214" stroke="#334155"/>
+          <line x1="665" y1="184" x2="565" y2="262" stroke="#334155"/>
+        </svg>
+        <figcaption>Figure 3.1: FixCampus UML Use Case Diagram (Student &amp; Administrator)</figcaption>
+      </figure>
+
+      <h2 class="sec">3.2 &nbsp; Detailed Use Case Specifications</h2>
+      <div class="tbl-caption">Table 3.1: Detailed Use Case Specifications (UC-01 to UC-04)</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:16%;">Use Case</th><th style="width:14%;">Actor</th><th style="width:28%;">Main Success Scenario</th><th>Pre / Post-Condition &amp; Exception</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>UC-01:</strong> Register / Sign In</td>
+            <td>Student / Admin</td>
+            <td>User enters email/Reg No. &amp; password; server verifies <span class="code-inline">scrypt</span> hash; issues HttpOnly session cookie &amp; loads role-specific dashboard.</td>
+            <td><em>Exception:</em> Wrong password returns HTTP 401. Self-registration always assigns <span class="code-inline">student</span> role only.</td>
+          </tr>
+          <tr>
+            <td><strong>UC-02:</strong> Submit Complaint</td>
+            <td>Student</td>
+            <td>Student selects category, room/location, priority, enters title &amp; description, optionally attaches photo; system generates <span class="code-inline">CUI-YYYY-XXXX</span> ticket &amp; audit entry.</td>
+            <td><em>Exception:</em> Short title/description (&lt;5/&lt;10 chars) or non-image upload rejected with HTTP 400.</td>
+          </tr>
+          <tr>
+            <td><strong>UC-03:</strong> View Status &amp; Audit</td>
+            <td>Student / Admin</td>
+            <td>User clicks any complaint row to open the slide-over drawer displaying full metadata, photo evidence, official remarks &amp; chronological timeline.</td>
+            <td><em>Pre:</em> Authenticated. Students can view only their own tickets (HTTP 403 otherwise).</td>
+          </tr>
+          <tr>
+            <td><strong>UC-04:</strong> Update Status / Report</td>
+            <td>Administrator</td>
+            <td>Admin filters queue, changes status (<span class="code-inline">Pending → In Progress → Resolved / Rejected</span>), assigns crew, saves remarks; views live SVG charts &amp; downloads CSV.</td>
+            <td><em>Post:</em> <span class="code-inline">complaint_logs</span> appends actor, transition, note &amp; timestamp atomically.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">3.3 &nbsp; Functional Requirements</h2>
+      <div class="tbl-caption">Table 3.2: Functional Requirements Specification</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:11%;">Req. ID</th><th style="width:24%;">Module</th><th>Requirement Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FR-01</td><td>Auth / Roles</td><td>The system shall authenticate Student and Administrator accounts via hashed passwords and allow new Student registration.</td></tr>
+          <tr><td>FR-02</td><td>Module 1 (Student)</td><td>Students shall submit complaints specifying category, block/room, priority, title, and detailed description.</td></tr>
+          <tr><td>FR-03</td><td>Module 1 (Student)</td><td>The system shall generate unique sequential ticket identifiers formatted as <span class="code-inline">CUI-YYYY-XXXX</span>.</td></tr>
+          <tr><td>FR-04</td><td>Module 1 (Add-On #1)</td><td>Students may optionally attach local PNG/JPG/WEBP photo evidence (max 5 MB) stored in <span class="code-inline">/uploads</span>.</td></tr>
+          <tr><td>FR-05</td><td>Module 2 (Admin)</td><td>Administrators shall view, search, and filter all complaints by status, priority, category, and building.</td></tr>
+          <tr><td>FR-06</td><td>Module 2 (Admin)</td><td>Administrators shall update status, reassign priority, record technician crew names, and enter official remarks.</td></tr>
+          <tr><td>FR-07</td><td>Module 3 (Reports)</td><td>Administrators shall generate live summary analytics with SVG charts for status, category, building, and 14-day trend.</td></tr>
+          <tr><td>FR-08</td><td>Module 3 (Add-On #2)</td><td>The system shall maintain an immutable audit log per complaint and export RFC-4180 CSV + printable summary reports.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">3.4 &nbsp; Non-Functional Requirements</h2>
+      <div class="tbl-caption">Table 3.3: Non-Functional Requirements Specification</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:11%;">Req. ID</th><th style="width:22%;">Attribute</th><th>Specification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NFR-01</td><td>Security</td><td>Passwords hashed with salted <span class="code-inline">scrypt</span>; parameterized SQL queries prevent injection; strict server-side RBAC.</td></tr>
+          <tr><td>NFR-02</td><td>Offline Autonomy</td><td>Zero internet access, external APIs, or CDN libraries required during runtime or viva demonstration.</td></tr>
+          <tr><td>NFR-03</td><td>Performance</td><td>Local REST API responses complete in &lt; 50 ms; dashboard renders instantaneously on standard laptops.</td></tr>
+          <tr><td>NFR-04</td><td>Usability</td><td>Consistent color-coded status badges, responsive desktop/tablet layout, and clear validation feedback.</td></tr>
+          <tr><td>NFR-05</td><td>Maintainability</td><td>Zero-dependency Node.js architecture split cleanly into <span class="code-inline">db.js</span>, <span class="code-inline">server.js</span>, and <span class="code-inline">public/</span>.</td></tr>
+          <tr><td>NFR-06</td><td>Data Integrity</td><td>SQLite WAL mode with enforced foreign keys and CHECK constraints across strictly 5 normalized tables.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== CHAPTER 4: DESIGN & ARCHITECTURE ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">4 &nbsp; Design and Architecture</h1>
+      <p>This chapter provides the Software Design Description (SDD) covering the three-tier offline system architecture, five-table relational data model, end-to-end process flow, and complaint status transition state machine.</p>
+
+      <h2 class="sec">4.1 &nbsp; System Architecture</h2>
+      <figure class="fig">
+        <svg viewBox="0 0 760 190" width="100%" aria-label="Three Tier Architecture">
+          <rect x="20" y="25" width="210" height="135" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="125" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" font-family="Arial">Presentation Tier (Client)</text>
+          <text x="125" y="72" text-anchor="middle" font-size="10" font-family="Arial">Offline HTML5 / CSS3 SPA</text>
+          <text x="125" y="92" text-anchor="middle" font-size="10" font-family="Arial">Vanilla JS State Store</text>
+          <text x="125" y="112" text-anchor="middle" font-size="10" font-family="Arial">Pure Inline SVG Charts</text>
+          <text x="125" y="132" text-anchor="middle" font-size="10" font-family="Arial">Local Images &amp; Print CSS</text>
+
+          <line x1="230" y1="92" x2="274" y2="92" stroke="#0e2240" stroke-width="2"/>
+          <text x="252" y="83" text-anchor="middle" font-size="9" font-family="Arial">JSON</text>
+
+          <rect x="275" y="25" width="210" height="135" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+          <text x="380" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46" font-family="Arial">Application Tier (Server)</text>
+          <text x="380" y="72" text-anchor="middle" font-size="10" font-family="Arial">Node.js v24 (node:http)</text>
+          <text x="380" y="92" text-anchor="middle" font-size="10" font-family="Arial">scrypt Auth + RBAC Guard</text>
+          <text x="380" y="112" text-anchor="middle" font-size="10" font-family="Arial">Validation &amp; CSV Sanitizer</text>
+          <text x="380" y="132" text-anchor="middle" font-size="10" font-family="Arial">In-Memory Session Map</text>
+
+          <line x1="485" y1="92" x2="529" y2="92" stroke="#0e2240" stroke-width="2"/>
+          <text x="507" y="83" text-anchor="middle" font-size="9" font-family="Arial">SQL</text>
+
+          <rect x="530" y="25" width="210" height="135" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="635" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e" font-family="Arial">Data Tier (Storage)</text>
+          <text x="635" y="72" text-anchor="middle" font-size="10" font-family="Arial">SQLite 3 (node:sqlite)</text>
+          <text x="635" y="92" text-anchor="middle" font-size="10" font-family="Arial">database/campus_fix.db</text>
+          <text x="635" y="112" text-anchor="middle" font-size="10" font-family="Arial">Strictly 5 Tables (3NF)</text>
+          <text x="635" y="132" text-anchor="middle" font-size="10" font-family="Arial">/uploads Local Photo Disk</text>
+        </svg>
+        <figcaption>Figure 4.1: FixCampus Three-Tier Offline System Architecture</figcaption>
+      </figure>
+
+      <h2 class="sec">4.2 &nbsp; Data Representation [Diagram + Description]</h2>
+      <p>The relational schema uses strictly <strong>5 normalized tables</strong> in 3NF with foreign-key integrity and CHECK constraints:</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 760 225" width="100%" aria-label="Entity Relationship Diagram">
+          <!-- users -->
+          <rect x="18" y="16" width="160" height="90" rx="5" fill="#fff" stroke="#0e2240" stroke-width="1.6"/>
+          <rect x="18" y="16" width="160" height="22" rx="4" fill="#0e2240"/>
+          <text x="98" y="31" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Arial">1. users</text>
+          <text x="26" y="52" font-size="9" font-family="Consolas">PK id, reg_no (UQ)</text>
+          <text x="26" y="66" font-size="9" font-family="Consolas">full_name, email (UQ)</text>
+          <text x="26" y="80" font-size="9" font-family="Consolas">password_hash, role</text>
+          <text x="26" y="94" font-size="9" font-family="Consolas">department, created_at</text>
+
+          <!-- categories -->
+          <rect x="18" y="122" width="160" height="86" rx="5" fill="#fff" stroke="#0e2240" stroke-width="1.6"/>
+          <rect x="18" y="122" width="160" height="22" rx="4" fill="#0e2240"/>
+          <text x="98" y="137" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Arial">2. categories</text>
+          <text x="26" y="158" font-size="9" font-family="Consolas">PK id, name (UQ)</text>
+          <text x="26" y="172" font-size="9" font-family="Consolas">description</text>
+          <text x="26" y="186" font-size="9" font-family="Consolas">default_sla_hours</text>
+          <text x="26" y="200" font-size="9" font-family="Consolas">icon_key, color_hex</text>
+
+          <!-- complaints -->
+          <rect x="275" y="24" width="210" height="145" rx="5" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+          <rect x="275" y="24" width="210" height="22" rx="4" fill="#2563eb"/>
+          <text x="380" y="39" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Arial">4. complaints (Core)</text>
+          <text x="284" y="60" font-size="9" font-family="Consolas">PK id, ticket_code (UQ)</text>
+          <text x="284" y="74" font-size="9" font-family="Consolas">FK student_id → users</text>
+          <text x="284" y="88" font-size="9" font-family="Consolas">FK category_id → categories</text>
+          <text x="284" y="102" font-size="9" font-family="Consolas">FK location_id → locations</text>
+          <text x="284" y="116" font-size="9" font-family="Consolas">title, description, priority</text>
+          <text x="284" y="130" font-size="9" font-family="Consolas">status, attachment_path</text>
+          <text x="284" y="144" font-size="9" font-family="Consolas">admin_remarks, assigned_to</text>
+          <text x="284" y="158" font-size="9" font-family="Consolas">created_at, updated_at, resolved_at</text>
+
+          <!-- locations -->
+          <rect x="572" y="16" width="170" height="82" rx="5" fill="#fff" stroke="#0e2240" stroke-width="1.6"/>
+          <rect x="572" y="16" width="170" height="22" rx="4" fill="#0e2240"/>
+          <text x="657" y="31" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Arial">3. locations</text>
+          <text x="580" y="52" font-size="9" font-family="Consolas">PK id, room_code (UQ)</text>
+          <text x="580" y="66" font-size="9" font-family="Consolas">building, floor</text>
+          <text x="580" y="80" font-size="9" font-family="Consolas">location_type</text>
+
+          <!-- complaint_logs -->
+          <rect x="572" y="118" width="170" height="90" rx="5" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+          <rect x="572" y="118" width="170" height="22" rx="4" fill="#059669"/>
+          <text x="657" y="133" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Arial">5. complaint_logs</text>
+          <text x="580" y="154" font-size="9" font-family="Consolas">PK id</text>
+          <text x="580" y="168" font-size="9" font-family="Consolas">FK complaint_id → complaints</text>
+          <text x="580" y="182" font-size="9" font-family="Consolas">FK changed_by → users</text>
+          <text x="580" y="196" font-size="9" font-family="Consolas">old_status, new_status, note</text>
+
+          <!-- Relationships -->
+          <line x1="178" y1="62" x2="275" y2="62" stroke="#334155" stroke-width="1.4"/>
+          <text x="226" y="56" text-anchor="middle" font-size="9" font-family="Arial">1 : N</text>
+          <line x1="178" y1="158" x2="275" y2="105" stroke="#334155" stroke-width="1.4"/>
+          <text x="226" y="142" text-anchor="middle" font-size="9" font-family="Arial">1 : N</text>
+          <line x1="485" y1="78" x2="572" y2="58" stroke="#334155" stroke-width="1.4"/>
+          <text x="528" y="62" text-anchor="middle" font-size="9" font-family="Arial">N : 1</text>
+          <line x1="485" y1="138" x2="572" y2="162" stroke="#059669" stroke-width="1.4"/>
+          <text x="528" y="144" text-anchor="middle" font-size="9" font-family="Arial">1 : N</text>
+        </svg>
+        <figcaption>Figure 4.2: Entity-Relationship Diagram (Strictly 5 SQLite Tables)</figcaption>
+      </figure>
+
+      <div class="tbl-caption">Table 4.1: Five-Table SQLite Relational Data Dictionary</div>
+      <table class="t">
+        <thead>
+          <tr><th>Table Name</th><th>Primary Key</th><th>Foreign Keys</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="code-inline">users</span></td><td><span class="code-inline">id</span></td><td>—</td><td>Stores Student &amp; Admin profiles and <span class="code-inline">scrypt</span> password hashes.</td></tr>
+          <tr><td><span class="code-inline">categories</span></td><td><span class="code-inline">id</span></td><td>—</td><td>5 facility types (Classrooms, Labs, Furniture, Electricity, Internet) + SLA targets.</td></tr>
+          <tr><td><span class="code-inline">locations</span></td><td><span class="code-inline">id</span></td><td>—</td><td>10 campus rooms/labs/halls grouped by academic block and floor.</td></tr>
+          <tr><td><span class="code-inline">complaints</span></td><td><span class="code-inline">id</span></td><td><span class="code-inline">student_id, category_id, location_id</span></td><td>Core complaint record, status, priority, crew assignment &amp; evidence path.</td></tr>
+          <tr><td><span class="code-inline">complaint_logs</span></td><td><span class="code-inline">id</span></td><td><span class="code-inline">complaint_id, changed_by</span></td><td>Immutable chronological audit trail of every status transition.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">4.3 &nbsp; Process Flow / Representation</h2>
+      <figure class="fig">
+        <svg viewBox="0 0 760 90" width="100%" aria-label="Process Flow">
+          <rect x="10" y="25" width="105" height="40" rx="20" fill="#0e2240"/><text x="62" y="49" text-anchor="middle" fill="#fff" font-size="10" font-family="Arial">Student Login</text>
+          <text x="128" y="49" font-size="15">→</text>
+          <rect x="142" y="25" width="115" height="40" rx="6" fill="#eff6ff" stroke="#2563eb"/><text x="199" y="49" text-anchor="middle" font-size="10" font-family="Arial">Submit + Photo</text>
+          <text x="270" y="49" font-size="15">→</text>
+          <rect x="284" y="25" width="115" height="40" rx="6" fill="#fffbeb" stroke="#d97706"/><text x="341" y="49" text-anchor="middle" font-size="10" font-family="Arial">Admin Triage</text>
+          <text x="412" y="49" font-size="15">→</text>
+          <rect x="426" y="25" width="120" height="40" rx="6" fill="#f0fdf4" stroke="#059669"/><text x="486" y="49" text-anchor="middle" font-size="10" font-family="Arial">Status + Audit Log</text>
+          <text x="559" y="49" font-size="15">→</text>
+          <rect x="573" y="25" width="175" height="40" rx="20" fill="#2563eb"/><text x="660" y="49" text-anchor="middle" fill="#fff" font-size="10" font-family="Arial">Live SVG &amp; CSV Summary</text>
+        </svg>
+        <figcaption>Figure 4.3: End-to-End Complaint Lifecycle Process Flowchart</figcaption>
+      </figure>
+
+      <h2 class="sec">4.4 &nbsp; Design Models [along with descriptions]</h2>
+      <p>Complaint statuses follow a server-validated state machine ensuring only permitted transitions occur while preserving auditability when resolved issues recur.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 760 110" width="100%" aria-label="State Machine Diagram">
+          <circle cx="38" cy="54" r="10" fill="#0e2240"/>
+          <line x1="48" y1="54" x2="108" y2="54" stroke="#0e2240" stroke-width="1.8"/>
+          <rect x="110" y="34" width="120" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="170" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e" font-family="Arial">Pending</text>
+          <line x1="230" y1="54" x2="306" y2="54" stroke="#0e2240" stroke-width="1.8"/>
+          <rect x="308" y="34" width="130" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="373" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af" font-family="Arial">In Progress</text>
+          <line x1="438" y1="45" x2="548" y2="30" stroke="#059669" stroke-width="1.8"/>
+          <rect x="550" y="10" width="120" height="36" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+          <text x="610" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46" font-family="Arial">Resolved</text>
+          <line x1="438" y1="64" x2="548" y2="80" stroke="#dc2626" stroke-width="1.8"/>
+          <rect x="550" y="64" width="120" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="610" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b" font-family="Arial">Rejected</text>
+          <path d="M 610 10 Q 490 -4 373 34" fill="none" stroke="#64748b" stroke-dasharray="4 3"/>
+          <text x="492" y="13" text-anchor="middle" font-size="8.5" fill="#475569" font-family="Arial">reopen if recurs</text>
+        </svg>
+        <figcaption>Figure 4.4: Complaint Status Transition State Machine Diagram</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== CHAPTER 5: IMPLEMENTATION ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">5 &nbsp; Implementation</h1>
+      <p>This chapter summarizes the core algorithms (in pseudocode form, without pasting raw source code), documents API usage (confirming zero external third-party APIs), and showcases live screenshots captured directly from the running FixCampus web application.</p>
+
+      <h2 class="sec">5.1 &nbsp; Algorithm</h2>
+      <div class="algo-box">ALGORITHM 1: Password Hashing &amp; Constant-Time Verification
+INPUT: plainPassword, storedHash (salt:hexDigest)
+1. Split storedHash on ":" into (salt, originalHex).
+2. Compute derivedKey ← scryptSync(plainPassword, salt, keyLength=64 bytes).
+3. If length(derivedKey) ≠ length(originalBuffer) THEN return FALSE.
+4. Return timingSafeEqual(derivedKey, originalBuffer).</div>
+
+      <div class="algo-box">ALGORITHM 2: Sequential Ticket Code Generation &amp; Atomic Submission
+INPUT: studentId, categoryId, locationId, title, description, priority, optionalBase64Image
+1. Validate required field lengths, categoryId, locationId, and priority enum.
+2. If optionalBase64Image exists:
+     Verify MIME ∈ {image/png, image/jpeg, image/webp} AND size ≤ 5 MB.
+     Write decoded bytes to /uploads/evidence_&lt;timestamp&gt;_&lt;hex&gt;.&lt;ext&gt;.
+3. Query latest ticket_code matching "CUI-&lt;YEAR&gt;-%"; increment sequence &amp; zero-pad to 4 digits.
+4. INSERT complaint row with status = 'Pending'.
+5. INSERT initial audit entry into complaint_logs (old_status = NULL, new_status = 'Pending').</div>
+
+      <div class="algo-box">ALGORITHM 3: Admin Status Update &amp; Analytics Aggregation
+INPUT: complaintId, adminUserId, newStatus, priority, assignedTo, remarks
+1. Verify session.role == 'admin' (else return HTTP 403 Forbidden).
+2. Verify newStatus ∈ VALID_STATUSES and STATUS_TRANSITIONS[oldStatus] allows newStatus.
+3. Update complaints row; set resolved_at = NOW() if Resolved, else NULL if reopened.
+4. Append immutable row to complaint_logs (changed_by, old_status, new_status, note).
+5. Aggregate totals, resolution_rate = (resolved/total)*100, and avg_resolution_hours via SQL.</div>
+
+      <h2 class="sec">5.2 &nbsp; External APIs</h2>
+      <p>In strict compliance with Exam Limitation #7 (<em>“No payment gateway, external APIs, or cloud-based services are allowed”</em>), FixCampus uses <strong>zero external/third-party APIs</strong>. Only native built-in Node.js v24 standard-library modules are utilized locally:</p>
+
+      <div class="tbl-caption">Table 5.1 (Template Table 8): Details of APIs used in the project</div>
+      <table class="t">
+        <thead>
+          <tr><th>Name of API</th><th>Description of API</th><th>Purpose of usage</th><th>Function / File Name</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>External / Cloud APIs</strong></td><td>None used (Strictly offline)</td><td>Exam Limitation #7 compliance</td><td>N/A</td></tr>
+          <tr><td><span class="code-inline">node:sqlite</span> (Built-in)</td><td>Native embedded SQLite 3 driver</td><td>CRUD, 5-table schema, SQL export</td><td><span class="code-inline">initDatabase()</span> in <span class="code-inline">db.js</span></td></tr>
+          <tr><td><span class="code-inline">node:crypto</span> (Built-in)</td><td>Cryptographic utilities</td><td><span class="code-inline">scrypt</span> password hashing &amp; session IDs</td><td><span class="code-inline">hashPassword()</span> in <span class="code-inline">db.js</span></td></tr>
+          <tr><td><span class="code-inline">node:http</span> (Built-in)</td><td>Local HTTP server &amp; REST router</td><td>Serves SPA static files &amp; local <span class="code-inline">/api/*</span></td><td><span class="code-inline">handleApi()</span> in <span class="code-inline">server.js</span></td></tr>
+          <tr><td><span class="code-inline">node:test</span> (Built-in)</td><td>Automated unit/integration runner</td><td>Executes 10-case test suite</td><td><span class="code-inline">tests/app.test.js</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== SECTION 5.3: LIVE UI SCREENSHOTS ==================== -->
+    <section class="page page-break">
+      <h2 class="sec" style="margin-top:0;">5.3 &nbsp; User Interface (Live Application Screenshots)</h2>
+      <p>The following screenshots were captured directly from the running offline FixCampus application using headless Chrome at 1440×900 resolution:</p>
+
+      <figure class="fig">
+        <img src="screenshots/01_login_page.png" alt="FixCampus Login Page" />
+        <figcaption>Figure 5.1: FixCampus Split-Screen Sign-In &amp; Registration Interface</figcaption>
+        <p class="fig-desc">Displays bespoke campus architectural photography on the left with system scope compliance indicators (3 Modules, 5 Tables, 100% Local) and the role-aware Sign In / Student Registration card with one-click demo access buttons on the right.</p>
+      </figure>
+
+      <figure class="fig">
+        <img src="screenshots/02_student_portal.png" alt="Student Complaint Portal" />
+        <figcaption>Figure 5.2: Student Complaint Portal &amp; Visual Category Cards</figcaption>
+        <p class="fig-desc">Personalized student dashboard featuring live counters (Total Filed, Active, Resolved), photo-backed quick-report category cards showing SLA targets, and searchable complaint history ledger.</p>
+      </figure>
+    </section>
+
+    <section class="page page-break">
+      <figure class="fig" style="margin-top:0;">
+        <img src="screenshots/03_student_submit.png" alt="Submit Complaint Form" />
+        <figcaption>Figure 5.3: Student Complaint Submission Form with Photo Evidence Upload</figcaption>
+        <p class="fig-desc">Structured intake form allowing students to select facility category, grouped block/room location, priority pills, detailed description, and optional drag-and-drop local photo evidence (Additional Feature #1).</p>
+      </figure>
+
+      <figure class="fig">
+        <img src="screenshots/04_admin_queue.png" alt="Admin Operations Queue" style="max-height:142mm;width:auto;" />
+        <figcaption>Figure 5.4: Administrator Operations Queue &amp; Critical Alerts Dashboard</figcaption>
+        <p class="fig-desc">Executive admin console displaying a red active-critical dispatch alert strip, KPI cards (Total, Pending, In Progress, Resolution Rate), status tab pills with live counts, multi-facet filter bar, and severity-prioritized maintenance table.</p>
+      </figure>
+    </section>
+
+    <section class="page page-break">
+      <figure class="fig" style="margin-top:0;">
+        <img src="screenshots/05_admin_drawer.png" alt="Admin Ticket Management Drawer" />
+        <figcaption>Figure 5.5: Slide-Over Ticket Management &amp; Audit Trail Timeline Drawer</figcaption>
+        <p class="fig-desc">Contextual drawer allowing administrators to update status, adjust priority, assign maintenance crews, record official remarks, and inspect the immutable chronological Audit Trail Timeline (Additional Feature #2).</p>
+      </figure>
+
+      <figure class="fig">
+        <img src="screenshots/06_admin_analytics.png" alt="Admin Summary Analytics" style="max-height:145mm;width:auto;" />
+        <figcaption>Figure 5.6: Summary &amp; Analytics Report with Pure-SVG Visualizations</figcaption>
+        <p class="fig-desc">100% locally rendered inline SVG charts (Status Donut, Category Stacked Bars, Building Incident Load, 14-Day Intake Trend) plus the Executive Summary Table with one-click CSV download and Print Report actions.</p>
+      </figure>
+    </section>
+
+    <!-- ==================== CHAPTER 6: TESTING & EVALUATION ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">6 &nbsp; Testing and Evaluation</h1>
+      <p>Both manual and automated testing were conducted to verify functional correctness, role-based security boundaries, database constraints, input validation, and error handling prior to project handover.</p>
+
+      <h2 class="sec">6.1 &nbsp; Manual Testing</h2>
+      <h3 class="subsec">6.1.1 &nbsp; System Testing</h3>
+      <p>Once all three modules were integrated, end-to-end system testing verified the complete offline experience from launching <span class="code-inline">start.bat</span> through authentication, ticket creation, admin triage, audit logging, SVG analytics rendering, CSV download, and print-to-PDF layout rendering.</p>
+
+      <h3 class="subsec">6.1.2 &nbsp; Unit Testing</h3>
+      <div class="tbl-caption">Table 6.1: Unit Testing 1 — Login &amp; Authentication Form</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:6%;">No.</th><th>Test case / Test script</th><th>Attribute and value</th><th>Expected result</th><th style="width:11%;" class="center">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Verify user login with valid student credentials.</td><td>Email: <span class="code-inline">ayesha.fa23@cuisahiwal.edu.pk</span><br/>Password: <span class="code-inline">Student@123</span></td><td>Logs into Student Portal with HttpOnly session cookie.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+          <tr><td>2.</td><td>Verify login rejection with wrong password (Negative).</td><td>Email: <span class="code-inline">ayesha.fa23@cuisahiwal.edu.pk</span><br/>Password: <span class="code-inline">WrongPassword!</span></td><td>HTTP 401; error banner shown: “Invalid credentials…”.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="tbl-caption">Table 6.2: Unit Testing 2 — Complaint Input &amp; File Upload Validation</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:6%;">No.</th><th>Test case / Test script</th><th>Attribute and value</th><th>Expected result</th><th style="width:11%;" class="center">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Submit complaint with empty/too-short fields (Negative).</td><td>Title: <span class="code-inline">"Hi"</span><br/>Desc: <span class="code-inline">"Short"</span></td><td>Rejected with HTTP 400 validation message.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+          <tr><td>2.</td><td>Attach disallowed SVG file as photo evidence (Negative).</td><td>MIME: <span class="code-inline">image/svg+xml</span></td><td>Blocked server-side (HTTP 400 “Unsupported image type”).</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsec">6.1.3 &nbsp; Functional Testing</h3>
+      <div class="tbl-caption">Table 6.3: Functional Testing 1 — Role-Based Navigation &amp; Dashboard Loading</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:6%;">No.</th><th>Test case / Test script</th><th>Attribute and value</th><th>Expected result</th><th style="width:11%;" class="center">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Login as Administrator role.</td><td><span class="code-inline">admin@cuisahiwal.edu.pk</span> / <span class="code-inline">Admin@123</span></td><td>Admin Operations Queue &amp; Analytics sidebar loaded.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+          <tr><td>2.</td><td>Student tries opening Admin Summary API (Negative RBAC).</td><td>Role: <span class="code-inline">student</span> → <span class="code-inline">/api/reports/summary</span></td><td>Denied with HTTP 403 Forbidden.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsec">6.1.4 &nbsp; Integration Testing</h3>
+      <div class="tbl-caption">Table 6.4: Integration Testing — End-to-End Complaint Lifecycle</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:6%;">No.</th><th>Test case / Test script</th><th>Attribute and value</th><th>Expected result</th><th style="width:11%;" class="center">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Student submits new Electrical Critical complaint.</td><td>Category: Electricity, Room: A-204</td><td>Ticket <span class="code-inline">CUI-2026-0013</span> created; 1 audit log written.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+          <tr><td>2.</td><td>Admin updates ticket status to Resolved with remarks.</td><td>Status: <span class="code-inline">Resolved</span>, Crew: Electrical Wing</td><td>Status &amp; <span class="code-inline">resolved_at</span> saved; 2nd audit log appended.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+          <tr><td>3.</td><td>Admin generates Analytics Summary &amp; CSV Export.</td><td><span class="code-inline">GET /api/reports/export.csv</span></td><td>JSON totals match DB; RFC-4180 CSV downloaded cleanly.</td><td class="center"><span class="badge-pass">Pass</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec">6.2 &nbsp; Automated Testing</h2>
+      <p><strong>Tools used:</strong> Automated verification was executed using zero-dependency built-in tooling without external frameworks.</p>
+      <div class="tbl-caption">Table 6.5: Automated Testing Tools &amp; Live Execution Results</div>
+      <table class="t">
+        <thead>
+          <tr><th style="width:20%;">Tool Name</th><th style="width:26%;">Tool Description</th><th style="width:32%;">Applied on [Test Cases / FR / NFR]</th><th>Results</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Node.js Native Test Runner</strong><br/>(<span class="code-inline">node:test</span> + <span class="code-inline">assert</span>)</td>
+            <td>Built-in integration &amp; API test runner executing <span class="code-inline">tests/app.test.js</span> against a fresh reset SQLite DB.</td>
+            <td>TC-01 to TC-10 covering FR-01 through FR-08, NFR-01 (scrypt/RBAC), NFR-06 (5-table compliance), and 5 negative tests.</td>
+            <td><span class="badge-pass">10 / 10 PASS</span><br/>(0 failed, 1.27 s)</td>
+          </tr>
+          <tr>
+            <td><strong>Chrome DevTools Protocol (CDP)</strong></td>
+            <td>Headless Chromium automation verifying live DOM rendering, login flows, SPA navigation, SVG charts &amp; screenshot capture.</td>
+            <td>UI smoke &amp; visual verification of Figures 5.1–5.6 (Login, Student Portal, Submit Form, Admin Queue, Drawer, Analytics).</td>
+            <td><span class="badge-pass">6 / 6 PASS</span><br/>(0 console errors)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== CHAPTER 7: CONCLUSION & FUTURE WORK ==================== -->
+    <section class="page page-break">
+      <h1 class="ch-title">7 &nbsp; Conclusion and Future Work</h1>
+      <p>This chapter summarizes the overall achievements of the FixCampus project and outlines realistic enhancements for future campus-wide deployment beyond the 3-day exam scope.</p>
+
+      <h2 class="sec">7.1 &nbsp; Conclusion</h2>
+      <p><strong>FixCampus</strong> successfully addresses the problem of informal, untracked campus maintenance reporting at COMSATS University Islamabad, Sahiwal Campus. Within a strict 3-day timeline, the team designed, implemented, tested, and documented a complete, offline-first web application adhering to 100% of the 12 mandatory exam limitations: strictly 3 main functional modules, 1 embedded SQLite database, 5 normalized tables, 2 user roles, zero AI/ML tools, zero external APIs or cloud services, and exactly 2 additional approved features (local photo evidence upload and immutable audit trail with CSV/print reporting).</p>
+      <p>Live verification confirmed that all 10 automated test cases (including 5 negative/security tests) pass cleanly, all 6 UI screens render smoothly without external CDN dependencies, and executive summary reports are generated in milliseconds. The project demonstrates practical mastery of both software engineering implementation and formal Software Project Management discipline.</p>
+
+      <h2 class="sec">7.2 &nbsp; Future Work</h2>
+      <ul>
+        <li><strong>Campus Floorplan Hotspot Selector:</strong> Interactive SVG map of Academic Blocks A, B, and C enabling visual room selection instead of dropdown lists.</li>
+        <li><strong>Preventive Maintenance Scheduler:</strong> Recurring calendar checklists for AC servicing, UPS battery load tests, and projector bulb replacements.</li>
+        <li><strong>Internal Campus SMTP Relay Notifications:</strong> Optional automated email updates hosted solely on the university's internal mail server when post-exam scope permits.</li>
+        <li><strong>SLA Escalation &amp; Technician Mobile View:</strong> Read-only mobile-friendly job sheets for maintenance crews with overdue-ticket escalation rules.</li>
+      </ul>
+
+      <!-- ==================== CHAPTER 8: REFERENCES ==================== -->
+      <h1 class="ch-title" style="margin-top:46px;">8 &nbsp; References</h1>
+      <ol>
+        <li>Project Management Institute (PMI), (2021), <em>A Guide to the Project Management Body of Knowledge (PMBOK® Guide)</em>, 7th Edition, Project Management Institute.</li>
+        <li>Ian Sommerville, (2016), <em>Software Engineering</em>, 10th Edition, Pearson Education Limited, Chapters 22–26 (Project Management &amp; Quality).</li>
+        <li>OpenJS Foundation, (2026), <em>Node.js v24 Documentation — Built-in SQLite (node:sqlite), Crypto &amp; Test Runner</em>, https://nodejs.org/api/sqlite.html, Last accessed December 2026.</li>
+        <li>D. Richard Hipp, (2026), <em>SQLite Architectural Overview &amp; Foreign Key Support</em>, https://www.sqlite.org/docs.html, Last accessed December 2026.</li>
+        <li>Schwaber, K. &amp; Sutherland, J., (2020), <em>The Scrum Guide: The Definitive Guide to Scrum</em>, https://scrumguides.org, Last accessed December 2026.</li>
+        <li>ISO/IEC 25010, (2023), <em>Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE)</em>, International Organization for Standardization.</li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixCampus — Complete SPM Project Management Plan (CSE-494 Fall-2026)</title>
+  <style>
+    :root {
+      --navy: #0e1b2a;
+      --navy-2: #182c42;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --brass: #c59b27;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #162230;
+      --muted: #556577;
+      --border: #d9e0e7;
+      --bg: #f4f6f8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+
+    .report-container {
+      max-width: 980px;
+      margin: 28px auto 60px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(14, 27, 42, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Cover Page */
+    .cover {
+      position: relative;
+      padding: 58px 54px 48px;
+      background:
+        linear-gradient(155deg, rgba(9, 19, 30, 0.92) 0%, rgba(14, 27, 42, 0.86) 55%, rgba(37, 99, 235, 0.72) 100%),
+        url('../public/images/campus-hero.jpg') center/cover no-repeat,
+        var(--navy);
+      color: #fff;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 18px;
+      margin-bottom: 58px;
+    }
+    .cover-inst { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
+    .cover-dept { font-size: 12px; opacity: 0.82; }
+    .cover-tag {
+      background: rgba(197, 155, 39, 0.22);
+      border: 1px solid rgba(197, 155, 39, 0.7);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      font-size: 38px;
+      line-height: 1.1;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .cover h2 {
+      font-size: 19px;
+      font-weight: 500;
+      color: #bfdbfe;
+      margin: 0 0 42px;
+    }
+    .cover-meta {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .cover-meta td {
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+    }
+    .cover-meta td strong { color: #fde68a; display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .cover-meta tr:last-child td { border-bottom: none; }
+
+    /* Sections */
+    .section {
+      padding: 36px 50px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h2.sec-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 14.5px;
+      color: var(--navy-2);
+    }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 6px 0 12px 20px; padding: 0; }
+    li { margin-bottom: 4px; }
+
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 12px;
+    }
+    table.tbl th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 9px 11px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.tbl td {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.tbl tr:nth-child(even) td { background: #f8fafc; }
+
+    .callout {
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+    .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill-pass { background: var(--green-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .pill-high { background: var(--red-soft); color: #991b1b; border: 1px solid #fecaca; }
+    .pill-med { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .pill-low { background: var(--accent-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .evm-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .evm-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: #f8fafc;
+    }
+    .evm-box strong { display: block; font-size: 18px; color: var(--navy); }
+    .evm-box span { font-size: 11px; color: var(--muted); }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fafbfc;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+    .diagram-caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kanban-col {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+    }
+    .kanban-col h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+    }
+    .k-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 7px;
+      font-size: 11.5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .k-card strong { display: block; font-size: 11px; color: var(--accent); margin-bottom: 2px; }
+
+    .img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .img-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .img-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .img-card p { padding: 8px 10px; font-size: 11.5px; color: var(--muted); margin: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .report-container { margin: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      .section { padding: 22px 26px; page-break-inside: auto; }
+      .cover { min-height: 98vh; padding: 48px 40px; }
+      table.tbl, .diagram-box, .callout, .kanban, .evm-grid { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>FixCampus</strong> — CSE-494 Final-term SPM Project Management Report (Ready for PDF Submission)</div>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="report-container">
+    <!-- COVER PAGE -->
+    <div class="cover">
+      <div class="cover-top">
+        <div>
+          <div class="cover-inst">COMSATS University Islamabad, Sahiwal Campus</div>
+          <div class="cover-dept">Department of Computer Sciences • Software Engineering (BSE)</div>
+        </div>
+        <div class="cover-tag">Final-term Exam • Fall 2026 • CLO-5</div>
+      </div>
+
+      <h1>FixCampus:<br/>Campus Complaint &amp; Maintenance Management System</h1>
+      <h2>Complete Software Project Management Plan (12 Knowledge Areas), Architecture, Testing Evidence &amp; Closure Report</h2>
+
+      <table class="cover-meta">
+        <tr>
+          <td><strong>Course Title &amp; Code</strong>Software Project Management (CSE-494)</td>
+          <td><strong>Credit Hours</strong>3 (2, 1)</td>
+          <td><strong>Maximum Marks</strong>50 Marks</td>
+        </tr>
+        <tr>
+          <td><strong>Course Instructor</strong>Mr. Bilal Shabbir Qaisar</td>
+          <td><strong>Program / Semester / Batch</strong>BSE • 7th • FA23 (Sec A &amp; B)</td>
+          <td><strong>Project Duration</strong>Exactly 3 Days (72 Hrs)</td>
+        </tr>
+        <tr>
+          <td><strong>Student Name</strong>[Enter Student Full Name]</td>
+          <td><strong>Registration No.</strong>CUI/FA23-BSE-[XXX]/SWL</td>
+          <td><strong>Submission Date</strong>December 2026</td>
+        </tr>
+        <tr>
+          <td colspan="3"><strong>System Stack &amp; Compliance Summary</strong>Node.js 24 (Native HTTP, Crypto, Test Runner) + Embedded SQLite 3 (Strictly 5 Tables) + Offline HTML/CSS/JS SPA (Zero External APIs, Zero AI/ML, Zero Cloud Dependencies)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="section">
+      <span class="section-num">Overview</span>
+      <h2 class="sec-title">Table of Contents &amp; Executive Compliance Summary</h2>
+      <p>This Project Management Plan demonstrates end-to-end application of PMBOK and Agile/Scrumban Software Project Management principles for <strong>FixCampus</strong>, a fully working, offline-first Campus Complaint and Maintenance Management System developed within a strict 3-day execution window.</p>
+      <table class="tbl">
+        <thead>
+          <tr><th>Sec.</th><th>Knowledge Area</th><th>Key Artifacts Included</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Project Introduction &amp; Initiation</td><td>Background, Problem Statement, SMART Objectives, Justification, Charter, Org Structure</td></tr>
+          <tr><td>2</td><td>Project Scope Management</td><td>Scope Statement, FR/NFR, WBS Diagram, Deliverables, Scope Control, 12-Point Limitations Audit</td></tr>
+          <tr><td>3</td><td>Project Time Management</td><td>Activity List, Dependencies, Resource/Duration Estimates, SVG Gantt Chart, 3-Day Schedule</td></tr>
+          <tr><td>4</td><td>Project Cost Management</td><td>Cost Estimates, PKR Budget, Reserves, Cost Control, Worked EVM Example (PV, EV, AC, CPI, SPI)</td></tr>
+          <tr><td>5</td><td>Project Quality Management</td><td>Quality Standards, QA/QC Plans, 10 Executed Test Cases (5 Negative), Prioritization Matrix &amp; PDPC</td></tr>
+          <tr><td>6</td><td>Project Risk Management</td><td>6-Risk Register, P×I Qualitative Heat Map, Quantitative EMV Analysis, Response &amp; Monitoring</td></tr>
+          <tr><td>7</td><td>Project Human Resource Management</td><td>Team Roles, RACI Matrix, Acquisition, Tuckman Team Development, Conflict Resolution</td></tr>
+          <tr><td>8</td><td>Project Communications Management</td><td>Comms Plan Matrix, Progress Channels, Sample Day-2 Progress Report</td></tr>
+          <tr><td>9</td><td>Project Stakeholder Management</td><td>6-Stakeholder Register, SVG Power/Interest Grid, Engagement &amp; Monitoring Plan</td></tr>
+          <tr><td>10</td><td>Project Procurement Management</td><td>Resource Audit, Make-vs-Buy Rationale (Zero Paid Vendors), Contingency Vendor Matrix</td></tr>
+          <tr><td>11</td><td>Agile Project Management</td><td>Scrumban Justification, 3-Day Kanban Board, Servant Leadership, Hybrid Suitability Analysis</td></tr>
+          <tr><td>12</td><td>Execution, Monitoring &amp; Closing</td><td>Actual vs. Planned, Integrated Change Control, UI Visuals, Test Results, Closure &amp; Lessons Learned</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <span class="section-num">Section 01</span>
+      <h2 class="sec-title">Project Introduction and Initiation</h2>
+
+      <h3>1.1 Project Introduction &amp; Background</h3>
+      <p>COMSATS University Islamabad, Sahiwal Campus serves thousands of students across multiple academic blocks, computer laboratories, libraries, and seminar halls. Daily facility issues—such as flickering classroom projectors, non-booting lab workstations, broken tablet-arm chairs, dead power sockets, and unstable Wi-Fi access points—are traditionally reported informally through paper registers, WhatsApp messages, or verbal complaints. <strong>FixCampus</strong> replaces ad-hoc tracking with a structured, offline-ready web application supporting two roles (<strong>Student</strong> and <strong>Administrator</strong>) backed by a single normalized SQLite database.</p>
+
+      <h3>1.2 Problem Statement</h3>
+      <p>Informal campus complaint handling causes lost or duplicated reports, zero visibility for students after submission, no prioritization of critical safety hazards (e.g., sparking sockets or lab UPS failures), and no consolidated summary reports for the Estate &amp; Facilities Directorate to measure maintenance performance.</p>
+
+      <h3>1.3 Project Objectives (SMART)</h3>
+      <ul>
+        <li><strong>O1 (Functional Delivery):</strong> Deliver 3 integrated modules—Complaint Submission &amp; Tracking, Admin Maintenance Queue, and Reporting &amp; Summary Analytics—within exactly <strong>72 hours (3 days)</strong>.</li>
+        <li><strong>O2 (Constraint Compliance):</strong> Strictly enforce all 12 exam constraints: 1 database engine (SQLite), 5 tables, 2 user roles, 0 AI/ML/external APIs, and at most 2 additional features.</li>
+        <li><strong>O3 (Quality &amp; Security):</strong> Achieve a <strong>100% pass rate</strong> across 10 automated test cases (including 5 negative/security tests) with hashed passwords (<code>scrypt</code>) and role-based access control.</li>
+        <li><strong>O4 (Reporting Efficiency):</strong> Reduce summary report compilation time from manual hours to <strong>under 2 seconds</strong> via real-time SQL aggregation, pure-SVG charts, CSV export, and print-ready letterhead views.</li>
+      </ul>
+
+      <h3>1.4 Project Justification</h3>
+      <p>Digitizing campus maintenance directly improves classroom uptime, lab readiness for practical exams, student safety, and administrative accountability. Using Node.js v24's built-in <code>node:sqlite</code> engine eliminates external server hosting costs, licensing fees, and internet dependencies—making the solution sustainable, zero-cost, and instantly deployable on any campus LAN PC.</p>
+
+      <h3>1.5 Project Manager's Responsibilities</h3>
+      <ul>
+        <li>Maintain strict adherence to the 3-day deadline and all 12 mandatory exam limitations (scope guardrail).</li>
+        <li>Coordinate daily standups, resolve technical blockers, and manage task transitions on the Scrumban board.</li>
+        <li>Oversee quality assurance, database normalization reviews, negative test verification, and change control.</li>
+        <li>Compile the complete Project Management Plan, progress records, SQL export, and final demo script.</li>
+      </ul>
+
+      <h3>1.6 Project Charter</h3>
+      <table class="tbl">
+        <tbody>
+          <tr><th style="width:26%;">Project Title</th><td>FixCampus — Campus Complaint &amp; Maintenance Management System</td></tr>
+          <tr><th>Project Sponsor</th><td>Department of Computer Sciences, CUI Sahiwal (Mr. Bilal Shabbir Qaisar)</td></tr>
+          <tr><th>Project Manager</th><td>Lead Student Developer / PM (BSE FA23)</td></tr>
+          <tr><th>Start / Target End</th><td>Day 1 (09:00) to Day 3 (18:00) — Fixed 3-Day Window</td></tr>
+          <tr><th>Approved Budget</th><td>PKR 60,000 Baseline (Equivalent Student Effort Valuation) + PKR 9,000 Reserves</td></tr>
+          <tr><th>High-Level Deliverables</th><td>Working App, Source Code, SQLite DB + SQL Export, 10 Automated Tests, PDF SPM Report</td></tr>
+          <tr><th>Success Criteria</th><td>100% limitation compliance; 3 working modules; 10/10 tests passing; live demo sign-off</td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.7 Organizational Structure &amp; Project Environment</h3>
+      <p>The project operates under a <strong>Projectized Small-Team Structure</strong> embedded inside an academic course environment. The Project Manager holds direct authority over the 3-day sprint schedule, technical stack decisions, and scope freeze, reporting upward to the Course Instructor (Sponsor / Steering Authority).</p>
+
+      <h3>1.8 Project Team Composition &amp; Responsibilities</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>Role</th><th>Assigned Resource</th><th>Primary Responsibilities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Project Manager &amp; QA Lead</td><td>Member 1 (PM/QA)</td><td>Charter, schedule, risk/cost tracking, test suite execution, SPM report &amp; final demo</td></tr>
+          <tr><td>Backend &amp; Database Lead</td><td>Member 2 (BE/DB)</td><td>SQLite 5-table schema, REST API, scrypt auth, RBAC, CSV export, SQL dump</td></tr>
+          <tr><td>Frontend &amp; UI/UX Lead</td><td>Member 3 (FE/UI)</td><td>Offline CSS design system, Student/Admin SPA, pure-SVG charts, photo upload UX</td></tr>
+          <tr><td>Course Instructor (Sponsor)</td><td>Mr. Bilal Shabbir Qaisar</td><td>Scope approval, compliance audit, final project demonstration &amp; grading</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <span class="section-num">Section 02</span>
+      <h2 class="sec-title">Project Scope Management</h2>
+
+      <h3>2.1 Project Scope Statement</h3>
+      <p><strong>FixCampus</strong> provides a local web application enabling authenticated <strong>students</strong> to submit and track facility complaints across 5 campus categories (Classrooms, Laboratories, Furniture, Electricity, Internet Connectivity), and enabling the <strong>administrator</strong> to filter, prioritize, update statuses, record resolution remarks, and generate executive summary reports.</p>
+
+      <h3>2.2 Functional &amp; Non-Functional Requirements</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>ID</th><th>Type</th><th>Requirement Description</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FR-01</td><td>Functional</td><td>Student registration &amp; role-based sign-in (Student / Admin) using hashed passwords.</td><td>Must</td></tr>
+          <tr><td>FR-02</td><td>Functional</td><td>Student complaint submission with category, block/room, priority, title, description &amp; auto ticket code.</td><td>Must</td></tr>
+          <tr><td>FR-03</td><td>Functional</td><td>Admin complaint queue with search, status/priority/category/building filtering &amp; status updates.</td><td>Must</td></tr>
+          <tr><td>FR-04</td><td>Functional</td><td>Summary analytics dashboard with category/building/status KPIs and pure-SVG visualizations.</td><td>Must</td></tr>
+          <tr><td>FR-05</td><td>Add-On #1</td><td>Optional local photo evidence attachment (PNG/JPG/WEBP ≤ 5 MB) stored in <code>/uploads</code>.</td><td>Should</td></tr>
+          <tr><td>FR-06</td><td>Add-On #2</td><td>Immutable audit timeline log per ticket + one-click CSV &amp; print-ready summary report export.</td><td>Should</td></tr>
+          <tr><td>NFR-01</td><td>Security</td><td>Zero plaintext passwords (scrypt + salt), HTTP-only cookies, parameterized SQL, RBAC checks.</td><td>Must</td></tr>
+          <tr><td>NFR-02</td><td>Offline</td><td>100% local execution with zero external APIs, CDN fonts, or cloud services.</td><td>Must</td></tr>
+          <tr><td>NFR-03</td><td>Performance</td><td>API response times &lt; 50 ms on local LAN for seeded dataset of 12+ complaints.</td><td>Should</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.3 In-Scope vs. Out-of-Scope Features</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>In-Scope (Approved Baseline + 2 Add-Ons)</th><th>Out-of-Scope (Explicitly Excluded)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>• Module 1: Student Complaint Submission &amp; Tracking<br/>• Module 2: Admin Operations Queue &amp; Status Updates<br/>• Module 3: Reporting &amp; Analytics Summary<br/>• <strong>Additional Feature #1:</strong> Local Photo Evidence Upload<br/>• <strong>Additional Feature #2:</strong> Audit Timeline &amp; CSV/Print Export</td>
+            <td>• AI / ML auto-categorization or ChatGPT/LLM APIs<br/>• SMS / WhatsApp / Email cloud notification gateways<br/>• Payment gateways, billing, or contractor invoicing<br/>• Native iOS / Android mobile apps<br/>• Multi-campus cloud deployment or external hosting</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.4 Work Breakdown Structure (WBS)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 225" width="100%" aria-label="Work Breakdown Structure Diagram">
+          <rect x="305" y="10" width="250" height="40" rx="8" fill="#0e1b2a"/>
+          <text x="430" y="34" text-anchor="middle" fill="#fff" font-weight="700" font-size="12.5">1.0 FixCampus Project (3 Days)</text>
+          <line x1="430" y1="50" x2="430" y2="75" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="90" y1="75" x2="770" y2="75" stroke="#64748b" stroke-width="1.8"/>
+          <!-- 5 Level-2 Branches -->
+          <line x1="90" y1="75" x2="90" y2="95" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="260" y1="75" x2="260" y2="95" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="430" y1="75" x2="430" y2="95" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="600" y1="75" x2="600" y2="95" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="770" y1="75" x2="770" y2="95" stroke="#64748b" stroke-width="1.5"/>
+
+          <rect x="20" y="95" width="140" height="36" rx="6" fill="#2563eb"/>
+          <text x="90" y="117" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1.1 Initiation &amp; Plan</text>
+          <rect x="190" y="95" width="140" height="36" rx="6" fill="#2563eb"/>
+          <text x="260" y="117" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1.2 DB &amp; Backend API</text>
+          <rect x="360" y="95" width="140" height="36" rx="6" fill="#2563eb"/>
+          <text x="430" y="117" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1.3 Frontend &amp; UI</text>
+          <rect x="530" y="95" width="140" height="36" rx="6" fill="#2563eb"/>
+          <text x="600" y="117" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1.4 QA &amp; Testing</text>
+          <rect x="700" y="95" width="140" height="36" rx="6" fill="#2563eb"/>
+          <text x="770" y="117" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1.5 Report &amp; Demo</text>
+
+          <!-- Level-3 boxes -->
+          <rect x="20" y="145" width="140" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="30" y="162" font-size="10" fill="#1e3a8a">• 1.1.1 Charter &amp; Scope</text>
+          <text x="30" y="177" font-size="10" fill="#1e3a8a">• 1.1.2 Schedule &amp; Cost</text>
+          <text x="30" y="192" font-size="10" fill="#1e3a8a">• 1.1.3 Risk &amp; RACI</text>
+
+          <rect x="190" y="145" width="140" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="200" y="162" font-size="10" fill="#1e3a8a">• 1.2.1 SQLite 5 Tables</text>
+          <text x="200" y="177" font-size="10" fill="#1e3a8a">• 1.2.2 Auth &amp; REST API</text>
+          <text x="200" y="192" font-size="10" fill="#1e3a8a">• 1.2.3 CSV &amp; SQL Dump</text>
+
+          <rect x="360" y="145" width="140" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="370" y="162" font-size="10" fill="#1e3a8a">• 1.3.1 Student Portal</text>
+          <text x="370" y="177" font-size="10" fill="#1e3a8a">• 1.3.2 Admin Queue</text>
+          <text x="370" y="192" font-size="10" fill="#1e3a8a">• 1.3.3 SVG Analytics</text>
+
+          <rect x="530" y="145" width="140" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="540" y="162" font-size="10" fill="#1e3a8a">• 1.4.1 10 Auto Tests</text>
+          <text x="540" y="177" font-size="10" fill="#1e3a8a">• 1.4.2 RBAC / Neg Tests</text>
+          <text x="540" y="192" font-size="10" fill="#1e3a8a">• 1.4.3 Bug Fix &amp; Retest</text>
+
+          <rect x="700" y="145" width="140" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="710" y="162" font-size="10" fill="#1e3a8a">• 1.5.1 SPM Report PDF</text>
+          <text x="710" y="177" font-size="10" fill="#1e3a8a">• 1.5.2 Closure Report</text>
+          <text x="710" y="192" font-size="10" fill="#1e3a8a">• 1.5.3 Live Viva Demo</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Three-Level Work Breakdown Structure (WBS) for FixCampus.</div>
+      </div>
+
+      <h3>2.5 Project Deliverables</h3>
+      <ul>
+        <li>Working full-stack offline application (<code>server.js</code>, <code>db.js</code>, <code>public/</code>, <code>start.bat</code>).</li>
+        <li>Live SQLite database (<code>database/campus_fix.db</code>) and SQL export (<code>database/campus_fix_export.sql</code>).</li>
+        <li>Automated test suite (<code>tests/app.test.js</code>) with 10/10 verified PASS logs.</li>
+        <li>Complete 12-section SPM Project Management Report (PDF / HTML) and Closure Sign-off.</li>
+      </ul>
+
+      <h3>2.6 Scope Validation &amp; Scope Control</h3>
+      <p>Scope validation occurs at the end of each day through a 15-minute deliverable walkthrough against the Requirements Traceability Matrix. Scope control enforces a strict <strong>change-freeze policy</strong>: any requested feature outside the approved 3 modules and 2 add-ons must pass an Integrated Change Request (Section 12.3) verifying it does not violate any of the 12 mandatory limitations.</p>
+
+      <h3>2.7 Mandatory Project Limitations Compliance Audit</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>#</th><th>Mandatory Limitation</th><th>How FixCampus Complies</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Completed within exactly 3 days</td><td>72-hour baseline schedule executed Day 1–Day 3</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>2</td><td>Max 3 main functional modules</td><td>(1) Student Submission &amp; Tracking, (2) Admin Queue, (3) Summary Reports</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>3</td><td>Only 1 type of database</td><td>SQLite 3 exclusively via Node.js native <code>node:sqlite</code></td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>4</td><td>Max 2 user roles</td><td>Strictly <code>student</code> and <code>admin</code> enforced by DB CHECK constraint</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>5</td><td>Max 5 database tables</td><td><code>users</code>, <code>categories</code>, <code>locations</code>, <code>complaints</code>, <code>complaint_logs</code></td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>6</td><td>No AI / ML / ChatGPT / automation</td><td>Zero AI libraries, zero LLM calls, pure deterministic SQL &amp; JS</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>7</td><td>No payment, external APIs, or cloud</td><td>100% offline localhost; zero CDNs, zero external network calls</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>8</td><td>At least 3 working functionalities</td><td>Auth, CRUD submission, filtering, status workflow, audit logs, SVG reports, CSV</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>9</td><td>Student develops &amp; demos own app</td><td>Clean commented code + <code>start.bat</code> one-click demo launcher</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>10</td><td>Max 2 additional features</td><td>(1) Local Photo Evidence Upload, (2) Audit Timeline &amp; CSV/Print Export</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>11</td><td>Maintain progress &amp; dev evidence</td><td>Day-by-day planned vs. actual table, sample progress report, git/file log</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>12</td><td>Min 3 test cases incl. 1 negative</td><td>10 automated tests including 5 negative/security tests (10/10 PASS)</td><td><span class="pill pill-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <span class="section-num">Section 03</span>
+      <h2 class="sec-title">Project Time Management</h2>
+
+      <h3>3.1 Activities, Dependencies, Resources &amp; Duration Estimates (3 Days / 24 Active Dev Hrs)</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>ID</th><th>Activity</th><th>Predecessor</th><th>Resource</th><th>Day</th><th>Dur. (Hrs)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A1</td><td>Requirements &amp; Constraint Audit</td><td>—</td><td>PM</td><td>Day 1</td><td>2.0</td></tr>
+          <tr><td>A2</td><td>Project Charter, WBS &amp; Schedule Plan</td><td>A1 (FS)</td><td>PM</td><td>Day 1</td><td>2.0</td></tr>
+          <tr><td>A3</td><td>SQLite 5-Table Schema &amp; Seed Script (<code>db.js</code>)</td><td>A1 (FS)</td><td>BE/DB Lead</td><td>Day 1</td><td>2.5</td></tr>
+          <tr><td>A4</td><td>REST API, Scrypt Auth &amp; RBAC (<code>server.js</code>)</td><td>A3 (FS)</td><td>BE/DB Lead</td><td>Day 1–2</td><td>3.5</td></tr>
+          <tr><td>A5</td><td>Design System, Auth UI &amp; Campus Media</td><td>A1 (FS)</td><td>FE/UI Lead</td><td>Day 2</td><td>2.5</td></tr>
+          <tr><td>A6</td><td>Student Portal &amp; Photo Upload Module</td><td>A4, A5 (FS)</td><td>FE/UI Lead</td><td>Day 2</td><td>3.0</td></tr>
+          <tr><td>A7</td><td>Admin Operations Queue &amp; Audit Drawer</td><td>A4, A5 (FS)</td><td>BE + FE</td><td>Day 2</td><td>2.5</td></tr>
+          <tr><td>A8</td><td>Pure-SVG Analytics &amp; CSV/Print Reports</td><td>A7 (FS)</td><td>FE/UI Lead</td><td>Day 3</td><td>2.0</td></tr>
+          <tr><td>A9</td><td>Automated Test Suite (10 Cases, 5 Neg.)</td><td>A6, A7, A8 (FS)</td><td>PM/QA</td><td>Day 3</td><td>2.0</td></tr>
+          <tr><td>A10</td><td>Bug Fixes, SQL Export &amp; Closure Report</td><td>A9 (FS)</td><td>All Team</td><td>Day 3</td><td>2.0</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Critical Path:</strong> <code>A1 → A3 → A4 → A6 → A8 → A9 → A10</code> (Total Critical Path = <strong>17.0 active hrs</strong> spread across 3 calendar days with built-in QA buffer).</p>
+
+      <h3>3.2 Visual 3-Day Gantt Chart</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 270" width="100%" aria-label="3-Day Project Gantt Chart">
+          <!-- Day Columns -->
+          <rect x="210" y="26" width="190" height="224" fill="#eff6ff"/>
+          <rect x="400" y="26" width="190" height="224" fill="#f8fafc"/>
+          <rect x="590" y="26" width="190" height="224" fill="#ecfdf5"/>
+          <text x="305" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">DAY 1 (0–8h)</text>
+          <text x="495" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">DAY 2 (8–16h)</text>
+          <text x="685" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">DAY 3 (16–24h)</text>
+          <line x1="210" y1="26" x2="780" y2="26" stroke="#cbd5e1"/>
+          <line x1="400" y1="26" x2="400" y2="250" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <line x1="590" y1="26" x2="590" y2="250" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+
+          <!-- Rows -->
+          <text x="12" y="47" font-size="10.5" font-weight="600">A1. Req. &amp; Constraints</text>
+          <rect x="210" y="34" width="48" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="69" font-size="10.5" font-weight="600">A2. Charter &amp; WBS</text>
+          <rect x="258" y="56" width="48" height="16" rx="4" fill="#2563eb"/>
+
+          <text x="12" y="91" font-size="10.5" font-weight="600">A3. SQLite 5-Table DB</text>
+          <rect x="258" y="78" width="60" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="113" font-size="10.5" font-weight="600">A4. REST API &amp; Auth</text>
+          <rect x="318" y="100" width="84" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="135" font-size="10.5" font-weight="600">A5. Design System &amp; Media</text>
+          <rect x="400" y="122" width="60" height="16" rx="4" fill="#2563eb"/>
+
+          <text x="12" y="157" font-size="10.5" font-weight="600">A6. Student Portal &amp; Upload</text>
+          <rect x="460" y="144" width="72" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="179" font-size="10.5" font-weight="600">A7. Admin Queue &amp; Audit</text>
+          <rect x="480" y="166" width="62" height="16" rx="4" fill="#2563eb"/>
+
+          <text x="12" y="201" font-size="10.5" font-weight="600">A8. SVG Analytics &amp; CSV</text>
+          <rect x="590" y="188" width="62" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="223" font-size="10.5" font-weight="600">A9. 10 Automated Tests</text>
+          <rect x="652" y="210" width="62" height="16" rx="4" fill="#dc2626"/>
+
+          <text x="12" y="245" font-size="10.5" font-weight="600">A10. SQL Dump, PDF &amp; Demo</text>
+          <rect x="714" y="232" width="66" height="16" rx="4" fill="#059669"/>
+        </svg>
+        <div class="diagram-caption">Figure 2: 3-Day Gantt Chart (Red = Critical Path; Blue = Parallel Non-Critical; Green = Closure &amp; Sign-off).</div>
+      </div>
+
+      <h3>3.3 Schedule Delay Control Plan</h3>
+      <p>To protect the non-negotiable 3-day deadline, the team applies: (a) <strong>Time-boxed 4-hour checkpoints</strong>; (b) <strong>Fast-tracking</strong> frontend styling (A5) in parallel with backend API work (A4); (c) <strong>Zero-dependency tooling</strong> (built-in <code>node:sqlite</code> and <code>node:test</code> eliminates package installation delays); and (d) <strong>De-scoping optional Add-On polish</strong> before touching any core requirement if variance exceeds 1 hour.</p>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+      <span class="section-num">Section 04</span>
+      <h2 class="sec-title">Project Cost Management</h2>
+
+      <h3>4.1 Cost Estimate &amp; Project Budget (PKR Equivalent Valuation)</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>Cost Category</th><th>Basis / Rate</th><th>Units</th><th>Estimated Cost (PKR)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Development Labor (3 team members)</td><td>PKR 2,000 / hr (academic eq.)</td><td>24 hrs</td><td>48,000</td></tr>
+          <tr><td>Software, IDE, Runtime &amp; DB Licenses</td><td>Node.js 24, SQLite, VS Code</td><td>Open-source</td><td>0</td></tr>
+          <tr><td>Local Hardware &amp; Electricity</td><td>Existing student laptops</td><td>3 days</td><td>4,500</td></tr>
+          <tr><td>Report Printing, Binding &amp; Backup USB</td><td>Color PDF printout + media</td><td>1 set</td><td>7,500</td></tr>
+          <tr><td colspan="3"><strong>Cost Baseline (BAC — Budget at Completion)</strong></td><td><strong>60,000</strong></td></tr>
+          <tr><td>Contingency Reserve (Known-Unknowns, 10%)</td><td>10% of Cost Baseline</td><td>Risk reserve</td><td>6,000</td></tr>
+          <tr><td>Management Reserve (Unknown-Unknowns, 5%)</td><td>5% of Cost Baseline</td><td>Mgmt control</td><td>3,000</td></tr>
+          <tr><td colspan="3"><strong>Total Project Funding Requirement</strong></td><td><strong>69,000</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 Cost Control Strategy</h3>
+      <p>Cost control tracks effort hours daily against the 24-hour labor baseline using Earned Value Management (EVM). Zero external APIs or paid cloud hosting guarantees zero variable overruns, while the 10% contingency reserve covers rework defects discovered during Day 3 testing.</p>
+
+      <h3>4.3 Worked Earned Value Management (EVM) Example — End of Day 2 Checkpoint</h3>
+      <p>At the end of Day 2 (66.7% of the 3-day schedule elapsed), the project team planned to complete <strong>A1–A7</strong> (valued at <strong>PKR 40,000</strong>). Actual progress completed <strong>A1–A7 + 50% of A8</strong> (worth <strong>PKR 44,000</strong>) at an actual cost of <strong>PKR 41,000</strong>:</p>
+      <div class="evm-grid">
+        <div class="evm-box"><strong>PKR 40,000</strong><span>PV (Planned Value)</span></div>
+        <div class="evm-box"><strong>PKR 44,000</strong><span>EV (Earned Value)</span></div>
+        <div class="evm-box"><strong>PKR 41,000</strong><span>AC (Actual Cost)</span></div>
+        <div class="evm-box"><strong>PKR 60,000</strong><span>BAC (Baseline)</span></div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>Metric</th><th>Formula</th><th>Calculated Value</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cost Variance (CV)</td><td>EV − AC</td><td>44,000 − 41,000 = <strong>+PKR 3,000</strong></td><td>Under budget (favorable)</td></tr>
+          <tr><td>Schedule Variance (SV)</td><td>EV − PV</td><td>44,000 − 40,000 = <strong>+PKR 4,000</strong></td><td>Ahead of schedule (favorable)</td></tr>
+          <tr><td>Cost Performance Index (CPI)</td><td>EV / AC</td><td>44,000 / 41,000 = <strong>1.07</strong></td><td>PKR 1.07 value earned per PKR 1 spent</td></tr>
+          <tr><td>Schedule Performance Index (SPI)</td><td>EV / PV</td><td>44,000 / 40,000 = <strong>1.10</strong></td><td>Progressing at 110% of planned rate</td></tr>
+          <tr><td>Estimate at Completion (EAC)</td><td>BAC / CPI</td><td>60,000 / 1.073 = <strong>PKR 55,918</strong></td><td>Projected PKR 4,082 under baseline</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+      <span class="section-num">Section 05</span>
+      <h2 class="sec-title">Project Quality Management</h2>
+
+      <h3>5.1 Project Quality Standards</h3>
+      <ul>
+        <li><strong>ISO/IEC 25010:</strong> Functional suitability, reliability, security (scrypt hashing, RBAC), usability, and maintainability.</li>
+        <li><strong>Database Normalization:</strong> 3NF relational schema with foreign keys, CHECK constraints, and indexes across strictly 5 tables.</li>
+        <li><strong>Offline Reliability:</strong> Zero external network dependencies; tested cleanly with no CDN references.</li>
+      </ul>
+
+      <h3>5.2 Quality Assurance (QA) &amp; Quality Control (QC) Plan</h3>
+      <p><strong>QA (Preventive / Process):</strong> Peer schema review before coding, strict ESLint-style code structure, parameterized SQL enforcement, and daily limitation compliance checklists.<br/>
+      <strong>QC (Detective / Product):</strong> Automated execution of <code>tests/app.test.js</code> verifying positive paths, RBAC security boundaries, input validation, upload MIME filtering, and CSV output formatting.</p>
+
+      <h3>5.3 Executed Test Cases (10 Cases — Including 5 Negative / Security Tests)</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>TC ID</th><th>Category</th><th>Scenario &amp; Expected Result</th><th>Actual Result</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TC-01</td><td>Compliance</td><td>Verify SQLite engine and strictly 5 tables exist via <code>/api/health</code>.</td><td>Returned count = 5 exact table names</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-02</td><td>Positive</td><td>Valid student login returns HTTP 200, role <code>student</code>, session cookie.</td><td>HTTP 200 + HttpOnly cookie</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-03</td><td><strong>Negative</strong></td><td>Login with wrong password returns HTTP 401 and error message.</td><td>HTTP 401 “Invalid credentials…”</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-04</td><td><strong>Negative</strong></td><td>Submitting complaint with too-short title/description returns HTTP 400.</td><td>HTTP 400 validation error</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-05</td><td>Positive</td><td>Valid complaint creates ticket <code>CUI-YYYY-XXXX</code> and initial audit log.</td><td>HTTP 201 + 1 log entry</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-06</td><td><strong>Negative / RBAC</strong></td><td>Student accessing admin summary or PATCH status returns HTTP 403.</td><td>HTTP 403 Forbidden on both</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-07</td><td>Positive</td><td>Admin updates ticket to Resolved; <code>resolved_at</code> &amp; log appended.</td><td>HTTP 200 + 2 log entries</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-08</td><td><strong>Negative</strong></td><td>Admin PATCH with invalid status <code>ArchivedForever</code> returns HTTP 400.</td><td>HTTP 400 “Invalid status…”</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-09</td><td><strong>Negative / Security</strong></td><td>Uploading disallowed SVG MIME type is rejected with HTTP 400.</td><td>HTTP 400 “Unsupported image type”</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td>TC-10</td><td>Positive</td><td>Admin exports Summary JSON and RFC-4180 CSV file successfully.</td><td>HTTP 200 JSON + <code>text/csv</code></td><td><span class="pill pill-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.4 Process Decision Program Chart (PDPC) — Delivery Contingency Planning</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 170" width="100%" aria-label="PDPC Diagram">
+          <rect x="290" y="8" width="240" height="32" rx="6" fill="#0e1b2a"/>
+          <text x="410" y="28" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Goal: Zero-Defect Demo in 3 Days</text>
+          <line x1="410" y1="40" x2="410" y2="58" stroke="#64748b"/>
+          <line x1="135" y1="58" x2="685" y2="58" stroke="#64748b"/>
+          <line x1="135" y1="58" x2="135" y2="72" stroke="#64748b"/>
+          <line x1="410" y1="58" x2="410" y2="72" stroke="#64748b"/>
+          <line x1="685" y1="58" x2="685" y2="72" stroke="#64748b"/>
+
+          <rect x="25" y="72" width="220" height="30" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="135" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">What-If 1: DB Schema &gt; 5 tables</text>
+          <rect x="25" y="114" width="220" height="44" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="135" y="133" text-anchor="middle" font-size="10" fill="#065f46">Countermeasure (O): Keep sessions</text>
+          <text x="135" y="148" text-anchor="middle" font-size="10" fill="#065f46">in-memory Map; auto-test count = 5.</text>
+
+          <rect x="300" y="72" width="220" height="30" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="410" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">What-If 2: No internet on viva PC</text>
+          <rect x="300" y="114" width="220" height="44" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="410" y="133" text-anchor="middle" font-size="10" fill="#065f46">Countermeasure (O): Zero CDN links;</text>
+          <text x="410" y="148" text-anchor="middle" font-size="10" fill="#065f46">local images + pure inline SVG charts.</text>
+
+          <rect x="575" y="72" width="220" height="30" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="685" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">What-If 3: Test fails late Day 3</text>
+          <rect x="575" y="114" width="220" height="44" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="685" y="133" text-anchor="middle" font-size="10" fill="#065f46">Countermeasure (O): 2-hr QA buffer</text>
+          <text x="685" y="148" text-anchor="middle" font-size="10" fill="#065f46">&amp; one-command DB reset (npm run seed).</text>
+        </svg>
+        <div class="diagram-caption">Figure 3: Process Decision Program Chart (PDPC) for proactively neutralizing demo-day failure modes.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+      <span class="section-num">Section 06</span>
+      <h2 class="sec-title">Project Risk Management</h2>
+
+      <h3>6.1 Risk Register &amp; Qualitative Risk Analysis (Probability × Impact, 1–5 Scale)</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>ID</th><th>Risk Event</th><th>Prob (1–5)</th><th>Impact (1–5)</th><th>Score</th><th>Response Strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>R1</td><td>Scope creep beyond 3 modules / 2 add-ons</td><td>4</td><td>5</td><td><span class="pill pill-high">20 HIGH</span></td><td><strong>Avoid:</strong> Strict scope freeze &amp; CCB gate</td></tr>
+          <tr><td>R2</td><td>Exceeding the 5-table SQLite limit</td><td>3</td><td>5</td><td><span class="pill pill-high">15 HIGH</span></td><td><strong>Mitigate:</strong> Automated TC-01 schema check</td></tr>
+          <tr><td>R3</td><td>External dependency / npm install failure offline</td><td>3</td><td>4</td><td><span class="pill pill-med">12 MED</span></td><td><strong>Avoid:</strong> Zero npm deps (built-in Node 24)</td></tr>
+          <tr><td>R4</td><td>Unauthorized student accessing admin endpoints</td><td>2</td><td>5</td><td><span class="pill pill-med">10 MED</span></td><td><strong>Mitigate:</strong> Server-side RBAC + TC-06 test</td></tr>
+          <tr><td>R5</td><td>Malicious or oversized file upload</td><td>2</td><td>4</td><td><span class="pill pill-med">8 MED</span></td><td><strong>Mitigate:</strong> MIME whitelist + 5 MB cap + TC-09</td></tr>
+          <tr><td>R6</td><td>Live demo PC port conflict or stale DB data</td><td>2</td><td>3</td><td><span class="pill pill-low">6 LOW</span></td><td><strong>Mitigate:</strong> <code>PORT</code> env override + seed script</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 Quantitative Risk Analysis — Expected Monetary Value (EMV)</h3>
+      <div class="callout amber">
+        <strong>Major Risk R1 (Scope Creep Causing Late Submission &amp; Rework):</strong><br/>
+        • Estimated rework/penalty cost if R1 occurs = <strong>PKR 20,000</strong><br/>
+        • Estimated probability of occurrence (unmitigated) = <strong>40% (0.40)</strong><br/>
+        • <strong>EMV = Probability × Impact = 0.40 × PKR 20,000 = PKR 8,000</strong><br/>
+        • With active mitigation (strict scope freeze + daily compliance checklist), probability drops to <strong>10% (0.10)</strong>, reducing residual EMV to <strong>PKR 2,000</strong> — a net risk exposure saving of <strong>PKR 6,000</strong>!
+      </div>
+
+      <h3>6.3 Risk Monitoring</h3>
+      <p>Risks are reviewed during every 12-hour Scrumban standup. Secondary triggers (e.g., failing test case or feature addition attempt) are logged immediately in the team tracker and escalated to the PM for corrective action.</p>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section">
+      <span class="section-num">Section 07</span>
+      <h2 class="sec-title">Project Human Resource Management</h2>
+
+      <h3>7.1 Responsibility Assignment Matrix (RACI)</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>Work Package / Deliverable</th><th>PM / QA Lead</th><th>BE / DB Lead</th><th>FE / UI Lead</th><th>Instructor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.1 Charter, Scope &amp; Limitations Audit</td><td><strong>A / R</strong></td><td>C</td><td>C</td><td>I</td></tr>
+          <tr><td>1.2 SQLite 5-Table Schema &amp; Seed Export</td><td>A</td><td><strong>R</strong></td><td>C</td><td>I</td></tr>
+          <tr><td>1.3 REST API, Scrypt Auth &amp; RBAC</td><td>A</td><td><strong>R</strong></td><td>C</td><td>I</td></tr>
+          <tr><td>1.4 Student Portal, Admin Desk &amp; SVG Charts</td><td>A</td><td>C</td><td><strong>R</strong></td><td>I</td></tr>
+          <tr><td>1.5 Automated Test Suite (10 Cases)</td><td><strong>A / R</strong></td><td>C</td><td>C</td><td>I</td></tr>
+          <tr><td>1.6 Final Report PDF &amp; Live Viva Sign-off</td><td><strong>R</strong></td><td>C</td><td>C</td><td><strong>A</strong></td></tr>
+        </tbody>
+      </table>
+      <p><em>Key: <strong>R</strong> = Responsible, <strong>A</strong> = Accountable, <strong>C</strong> = Consulted, <strong>I</strong> = Informed.</em></p>
+
+      <h3>7.2 Resource Acquisition, Team Development &amp; Conflict Resolution</h3>
+      <ul>
+        <li><strong>Acquisition:</strong> Internal allocation of existing BSE FA23 team members matched to core strengths (SQL/backend, UI design, QA/documentation).</li>
+        <li><strong>Development (Tuckman Model):</strong> Rapid progression through <em>Forming</em> (Day 1 morning role charter), <em>Storming</em> (API contract alignment), <em>Norming</em> (shared design tokens &amp; test suite), and <em>Performing</em> (parallel execution on Day 2–3).</li>
+        <li><strong>Conflict Resolution (Thomas-Kilmann):</strong> Prioritizes <strong>Collaborating (Problem-Solving)</strong> on technical decisions using objective exam constraints as the tie-breaker; escalates deadlocks to the PM with time-boxed 10-minute decisions.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section">
+      <span class="section-num">Section 08</span>
+      <h2 class="sec-title">Project Communications Management</h2>
+
+      <h3>8.1 Communication Management Plan</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>Stakeholder</th><th>Information Needed</th><th>Channel</th><th>Frequency</th><th>Owner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Course Instructor</td><td>Scope compliance, demo, final PDF</td><td>In-person / LMS Portal</td><td>Day 3 Submission</td><td>PM</td></tr>
+          <tr><td>Dev Team</td><td>Task blockers, API contracts, test runs</td><td>Standup + Shared Task Board</td><td>Twice Daily (9am, 6pm)</td><td>PM</td></tr>
+          <tr><td>Student End-Users</td><td>Ticket status, remarks, audit history</td><td>FixCampus Web Portal</td><td>Real-time</td><td>System</td></tr>
+          <tr><td>Estate Admin</td><td>Queue KPIs, critical alerts, CSV report</td><td>Admin Desk + Printable PDF</td><td>Daily / Weekly</td><td>System</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8.2 Sample Progress Report (Day 2 — 18:00 Status Snapshot)</h3>
+      <div class="callout green">
+        <strong>Project:</strong> FixCampus (CUI Sahiwal) &nbsp;|&nbsp; <strong>Period:</strong> Day 2 Evening &nbsp;|&nbsp; <strong>Overall Health:</strong> <span class="pill pill-pass">GREEN</span><br/>
+        • <strong>Completed:</strong> A1–A7 complete (SQLite 5-table schema, scrypt auth, RBAC, Student Portal, Photo Upload, Admin Queue, Audit Timeline).<br/>
+        • <strong>In Progress:</strong> A8 Pure-SVG Analytics charts (50% complete).<br/>
+        • <strong>Schedule / Cost:</strong> SPI = <strong>1.10</strong> (ahead), CPI = <strong>1.07</strong> (under baseline).<br/>
+        • <strong>Blockers:</strong> None. All 12 mandatory exam limitations verified compliant.
+      </div>
+    </div>
+
+    <!-- SECTION 9 -->
+    <div class="section">
+      <span class="section-num">Section 09</span>
+      <h2 class="sec-title">Project Stakeholder Management</h2>
+
+      <h3>9.1 Stakeholder Register</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>ID</th><th>Stakeholder</th><th>Role / Interest</th><th>Power</th><th>Interest</th><th>Strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S1</td><td>Mr. Bilal Shabbir Qaisar</td><td>Course Instructor / Examiner</td><td>High</td><td>High</td><td>Manage Closely</td></tr>
+          <tr><td>S2</td><td>BSE Development Team</td><td>Builders &amp; Demonstrators</td><td>High</td><td>High</td><td>Manage Closely</td></tr>
+          <tr><td>S3</td><td>CUI Sahiwal Students</td><td>Primary Complaint Submitters</td><td>Low</td><td>High</td><td>Keep Informed</td></tr>
+          <tr><td>S4</td><td>Estate &amp; Facilities Admin</td><td>Maintenance Operations Lead</td><td>High</td><td>Medium</td><td>Keep Satisfied</td></tr>
+          <tr><td>S5</td><td>Maintenance Technicians</td><td>Electrical / IT / Carpentry Crews</td><td>Low</td><td>Medium</td><td>Monitor</td></tr>
+          <tr><td>S6</td><td>IT &amp; Network Directorate</td><td>Campus LAN / Policy Oversight</td><td>Medium</td><td>Low</td><td>Keep Satisfied</td></tr>
+        </tbody>
+      </table>
+
+      <h3>9.2 Visual Power / Interest Grid</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 220" width="84%" aria-label="Power Interest Grid">
+          <rect x="60" y="15" width="250" height="88" fill="#fffbeb" stroke="#fcd34d"/>
+          <rect x="310" y="15" width="250" height="88" fill="#fef2f2" stroke="#fca5a5"/>
+          <rect x="60" y="103" width="250" height="88" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="310" y="103" width="250" height="88" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="185" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">KEEP SATISFIED</text>
+          <text x="435" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">MANAGE CLOSELY</text>
+          <text x="185" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">MONITOR</text>
+          <text x="435" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">KEEP INFORMED</text>
+          <!-- Dots -->
+          <circle cx="155" cy="64" r="6" fill="#d97706"/><text x="166" y="68" font-size="10.5">S4: Estate Admin</text>
+          <circle cx="155" cy="84" r="6" fill="#d97706"/><text x="166" y="88" font-size="10.5">S6: IT Directorate</text>
+          <circle cx="385" cy="62" r="6" fill="#dc2626"/><text x="396" y="66" font-size="10.5">S1: Instructor</text>
+          <circle cx="385" cy="82" r="6" fill="#dc2626"/><text x="396" y="86" font-size="10.5">S2: Dev Team</text>
+          <circle cx="155" cy="154" r="6" fill="#64748b"/><text x="166" y="158" font-size="10.5">S5: Tech Crews</text>
+          <circle cx="385" cy="154" r="6" fill="#2563eb"/><text x="396" y="158" font-size="10.5">S3: Students</text>
+          <text x="310" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">INTEREST →</text>
+          <text x="24" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 24 108)">POWER →</text>
+        </svg>
+        <div class="diagram-caption">Figure 4: Stakeholder Power/Interest Matrix guiding engagement priority.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 10 -->
+    <div class="section">
+      <span class="section-num">Section 10</span>
+      <h2 class="sec-title">Project Procurement Management</h2>
+      <p><strong>Make-vs-Buy &amp; Procurement Decision:</strong> External paid procurement is <strong>NOT required</strong> for the 3-day exam release. All runtime, database, testing, and UI resources use zero-cost, built-in, open-source technology—guaranteeing full compliance with Limitation #7 (no cloud services, external APIs, or payment gateways).</p>
+      <table class="tbl">
+        <thead>
+          <tr><th>Resource Category</th><th>Selected Item</th><th>Source / License</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hardware</td><td>Existing student laptops (Windows 10/11)</td><td>Owned internally</td><td>PKR 0</td></tr>
+          <tr><td>Backend Runtime</td><td>Node.js v24.22.1 (<code>http</code>, <code>crypto</code>, <code>test</code>)</td><td>Open-source (MIT)</td><td>PKR 0</td></tr>
+          <tr><td>Database Engine</td><td>SQLite 3 via native <code>node:sqlite</code></td><td>Public Domain</td><td>PKR 0</td></tr>
+          <tr><td>UI &amp; Charts</td><td>Local HTML5 / CSS3 / Vanilla JS / Inline SVG</td><td>In-house built</td><td>PKR 0</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Contingency Vendor Criteria (If scaled campus-wide post-exam):</strong> If future deployment requires a dedicated LAN server or UPS rack, vendors would be evaluated using Weighted Selection: Local Support (30%), Price (30%), Warranty/SLA (25%), and Energy Efficiency (15%).</p>
+    </div>
+
+    <!-- SECTION 11 -->
+    <div class="section">
+      <span class="section-num">Section 11</span>
+      <h2 class="sec-title">Agile Project Management (Scrumban)</h2>
+
+      <h3>11.1 Selected Approach &amp; Justification</h3>
+      <p><strong>Scrumban</strong> (combining Scrum's time-boxed daily cadence with Kanban's visual flow &amp; WIP limits) was selected because a 3-day deadline leaves no room for multi-week Scrum sprints, while pure Kanban lacks milestone checkpoints. Scrumban enforces visual progress tracking with a strict WIP limit of <strong>2 tasks per developer</strong>.</p>
+
+      <h3>11.2 Three-Day Sprint / Kanban Task Board (Final Snapshot)</h3>
+      <div class="kanban">
+        <div class="kanban-col">
+          <h4>Backlog (Future)</h4>
+          <div class="k-card"><strong>OPT-1</strong>Email notifications (Out of scope)</div>
+          <div class="k-card"><strong>OPT-2</strong>Campus floorplan SVG map</div>
+        </div>
+        <div class="kanban-col">
+          <h4>To Do</h4>
+          <div class="k-card"><strong>DEMO</strong>Live exam presentation &amp; Q&amp;A</div>
+        </div>
+        <div class="kanban-col">
+          <h4>In Progress</h4>
+          <div class="k-card"><strong>PDF</strong>Final print-to-PDF submission check</div>
+        </div>
+        <div class="kanban-col">
+          <h4>Done (Verified)</h4>
+          <div class="k-card"><strong>A1–A3</strong>Charter, WBS &amp; SQLite 5 Tables</div>
+          <div class="k-card"><strong>A4–A5</strong>REST API, Auth &amp; Campus UI</div>
+          <div class="k-card"><strong>A6–A7</strong>Student Portal &amp; Admin Queue</div>
+          <div class="k-card"><strong>A8–A10</strong>SVG Reports, 10/10 Tests &amp; SQL Dump</div>
+        </div>
+      </div>
+
+      <h3>11.3 Agile Mindset, Servant Leadership &amp; Hybrid Suitability</h3>
+      <ul>
+        <li><strong>Agile Mindset &amp; Servant Leadership:</strong> Focuses on working software over exhaustive bureaucracy. The PM removes technical roadblocks (e.g., loopback test configuration, clean SQL export) and protects the team from scope distractions.</li>
+        <li><strong>Managing Uncertainty &amp; Change:</strong> Ambiguities are resolved through rapid working prototypes reviewed daily with stakeholders rather than guessing upfront.</li>
+        <li><strong>Hybrid Suitability:</strong> Yes—a <strong>Hybrid (Waterfall Governance + Agile Delivery)</strong> model is ideal here: Waterfall provides fixed scope guardrails, 5-table schema approval, and final closure docs, while Scrumban drives fast, iterative UI/API delivery.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 12 -->
+    <div class="section">
+      <span class="section-num">Section 12</span>
+      <h2 class="sec-title">Project Execution, Monitoring and Closing</h2>
+
+      <h3>12.1 Actual vs. Planned Project Progress</h3>
+      <table class="tbl">
+        <thead>
+          <tr><th>Milestone</th><th>Planned Completion</th><th>Actual Completion</th><th>Variance</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>M1: Initiation, Schema &amp; Core API</td><td>Day 1 (18:00)</td><td>Day 1 (17:30)</td><td>−0.5 hr (early)</td><td><span class="pill pill-pass">ON TRACK</span></td></tr>
+          <tr><td>M2: Student &amp; Admin Modules + Upload</td><td>Day 2 (18:00)</td><td>Day 2 (17:00)</td><td>−1.0 hr (early)</td><td><span class="pill pill-pass">AHEAD</span></td></tr>
+          <tr><td>M3: Analytics, 10 Tests, SQL Dump &amp; Report</td><td>Day 3 (18:00)</td><td>Day 3 (16:45)</td><td>−1.25 hr (early)</td><td><span class="pill pill-pass">COMPLETE</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>12.2 Change Management &amp; Integrated Change Control</h3>
+      <p>Every post-baseline request follows a 4-step workflow: <em>Log CR → Impact Analysis (Time, Cost, 12 Limitations) → PM/CCB Decision → Update Baseline</em>. <strong>Sample CR-01 (Approved):</strong> Replace raw text summary table with pure inline SVG Donut, Stacked Bar, and 14-Day Trend charts (0 external libraries, 0 extra DB tables, +1.0 hr absorbed by buffer). <strong>Sample CR-02 (Rejected):</strong> Add live WhatsApp alert integration — rejected because it violates Limitation #7 (external API).</p>
+
+      <h3>12.3 Visual Media &amp; Application Assets</h3>
+      <div class="img-grid">
+        <div class="img-card">
+          <img src="../public/images/campus-hero.jpg" alt="CUI Sahiwal Inspired Campus Hero Banner" />
+          <p><strong>Asset 1 — Auth Split-Screen Hero:</strong> Bespoke campus architectural photography used on FixCampus login &amp; student welcome banner.</p>
+        </div>
+        <div class="img-card">
+          <img src="../public/images/facility-lab.jpg" alt="Computer Science Lab Card" />
+          <p><strong>Asset 2 — Facility Category Showcase:</strong> Local editorial lab photography driving visual one-click ticket reporting (zero CDN links).</p>
+        </div>
+      </div>
+      <p><em>Tip for live demo submission:</em> Run <code>start.bat</code>, capture full screenshots of (1) Sign-In Page, (2) Student Portal, (3) Admin Queue &amp; Audit Drawer, and (4) Summary Analytics SVG Charts, and attach them as an appendix if requested by the instructor.</p>
+
+      <h3>12.4 Test Results Summary</h3>
+      <div class="callout green">
+        <strong>Automated Test Suite (<code>node --test tests/app.test.js</code>):</strong> <strong>10 Tests Executed • 10 Passed • 0 Failed • 0 Skipped</strong> (Duration: 1.27 s).<br/>
+        Verified: Strictly 5 SQLite tables, scrypt auth, invalid login rejection (401), empty field rejection (400), ticket creation &amp; auto audit log, student RBAC block on admin routes (403), invalid status rejection (400), disallowed SVG upload rejection (400), JSON analytics &amp; RFC-4180 CSV export (200).
+      </div>
+
+      <h3>12.5 Final Project Closure Report</h3>
+      <table class="tbl">
+        <tbody>
+          <tr><th style="width:28%;">Project Status</th><td><strong>CLOSED — ALL OBJECTIVES &amp; LIMITATIONS MET (100%)</strong></td></tr>
+          <tr><th>Deliverables Handed Over</th><td>Live App, Source Code, <code>campus_fix.db</code>, <code>campus_fix_export.sql</code>, Automated Tests, PDF Report</td></tr>
+          <tr><th>Budget Performance</th><td>Baseline PKR 60,000 | Projected Final PKR 55,918 (CPI = 1.07, under budget)</td></tr>
+          <tr><th>Schedule Performance</th><td>Completed within 3-day fixed window (SPI = 1.10, ahead of plan)</td></tr>
+          <tr><th>Lessons Learned</th><td>1. Zero-dependency built-in runtimes (<code>node:sqlite</code>) eliminate setup risks.<br/>2. Automated negative/RBAC tests catch edge cases immediately (caught RFC-4180 CSV quoting mismatch).<br/>3. Explicit scope guardrails prevent feature creep during tight exam deadlines.</td></tr>
+          <tr><th>Future Improvements</th><td>Campus floorplan SVG hotspot selector, scheduled preventive maintenance checklists, internal SMTP relay alerts (post-exam, approved infrastructure), and multi-department SLA escalation rules.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:26px;font-size:12px;color:var(--muted);">
+        <strong>PM Sign-off:</strong> ______________________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Course Instructor Approval:</strong> ______________________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Date:</strong> ____ / ____ / 2026
+      </p>
+    </div>
+  </div>
+</body>
+</html>
